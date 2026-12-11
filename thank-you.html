@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Thank you · LaunchKit</title>
+<meta name="theme-color" content="#0A0B14">
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="logo" href="index.html">Launch<span>Kit</span></a><a class="btn2" href="index.html#pricing" style="min-height:40px;padding:8px 14px">Pricing</a></div></header>
+<main class="wrap doc">
+<span class="pill"><i></i>Order received</span>
+<h1>Thanks, you’re in! 🎉</h1>
+<p class="lead">Your payment went through. Here’s what happens next.</p>
+<div class="grid">
+<div class="card"><span class="num">1</span><h3>Check your email for the receipt</h3><p>Stripe sends it right away. Keep it for your records.</p></div>
+<div class="card"><span class="num">2</span><h3>Watch for our email</h3><p>Within 1 business day we email you from <a data-support href="#"></a> with a few quick questions about your business. Check your spam folder too.</p></div>
+<div class="card"><span class="num">3</span><h3>We build, you check</h3><p>We aim to deliver digital kits within 7 business days after you answer. You review everything and ask for changes. Printed items ship after you approve the proof.</p></div>
+</div>
+<p style="margin-top:22px">Changed your mind? Email us before we start building and you get a full refund. See the <a href="refund.html">refund policy</a>.</p>
+<p class="small" id="ref"></p>
+<p style="margin-top:18px"><a class="btn" href="index.html">Back to LaunchKit</a></p>
+<script>(function(){var m=location.search.match(/session_id=([A-Za-z0-9_]+)/);if(m){document.getElementById('ref').textContent='Order reference: '+m[1].slice(-10)+' (mention it if you email us).';}})();</script>
+</main>
+<footer><div class="wrap">
+<nav aria-label="Footer"><a href="index.html">Home</a><a href="index.html#pricing">Pricing</a><a href="refund.html">Refund policy</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><a data-support href="#">Support</a></nav>
+<div>Questions? Email <a data-support href="#"></a></div>
+<div class="small" style="margin-top:8px">© <span data-year></span> LaunchKit. Easy to start; results depend on your effort.</div>
+</div></footer>
+<script src="assets/config.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>
