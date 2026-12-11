@@ -1,0 +1,56 @@
+name: Deploy LaunchKit site to GitHub Pages
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+        with:
+          enablement: true
+      - name: Prepare site files
+        run: |
+          mkdir -p _site/assets
+          cp index.html thank-you.html refund.html terms.html privacy.html _site/
+          cp .nojekyll _site/ 2>/dev/null || true
+          for f in assets/*; do
+            [ -e "$f" ] || continue
+            name=$(basename "$f")
+            case "$name" in
+              GO-LIVE.md|README.md|*.b64) continue ;;
+            esac
+            cp "$f" "_site/assets/$name"
+          done
+          # Images are stored base64-encoded in the repo; decode them for the site.
+          for f in assets/*.b64; do
+            [ -e "$f" ] || continue
+            name=$(basename "$f")
+            base64 -d "$f" > "_site/assets/${name%.b64}"
+          done
+          ls -la _site _site/assets
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
