@@ -1,17 +1,22 @@
 /* =====================================================================
-   LaunchKit site config (public preview copy for GitHub Pages).
-   Checkout is not open yet: buy buttons open an email to support instead.
+   LaunchKit site config (live).
+   Buy buttons open live Stripe Payment Links on acct_1UdDZqFQACUWluox.
    ===================================================================== */
 window.LK = {
-  // Public preview: no Stripe checkout is linked from this copy.
   testMode: false,
+  checkoutSoon: false,
 
-  // Checkout not open yet. When true, every Buy button becomes
-  // "Opening soon: email us to reserve" and opens an email to supportEmail.
-  checkoutSoon: true,
-
-  // No payment links on the public preview.
-  links: {},
+  links: {
+    starter:     "https://buy.stripe.com/3cI28rfsy3Rv0yn9q0eZ200", // $49
+    launch:      "https://buy.stripe.com/8x2fZheou1Jn2GvcCceZ201", // $79 founding
+    plus:        "https://buy.stripe.com/fZu4gzdkqco1fthau4eZ202", // $179
+    custom:      "https://buy.stripe.com/eVqaEXa8eco16WL59KeZ203", // $49 minimum, customer enters agreed amount
+    printCards:  "https://buy.stripe.com/4gM9AT94a0Fj5SH59KeZ204", // $39
+    printBundle: "https://buy.stripe.com/3cI8wP5RYds52Gv6dOeZ205", // $69
+    printIntl:   "https://buy.stripe.com/bJedR9cgm3Rv5SH8lWeZ206", // $89
+    adStarter:   "https://buy.stripe.com/9B6aEXeou5ZD80PdGgeZ207", // $39
+    adExtra:     "https://buy.stripe.com/3cI9ATcgm0FjfthcCceZ208"  // $15 per extra platform
+  },
 
   tallyFormId: "",
   web3formsKey: "",
