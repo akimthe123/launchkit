@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Reviews · LaunchKit</title>
+<meta name="theme-color" content="#0A0B14">
+<meta name="description" content="Customer reviews of LaunchKit. We are new, so there are no reviews yet. Real customers can leave one, and we check every review before posting it.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LaunchKit">
+<meta property="og:title" content="Reviews · LaunchKit">
+<meta property="og:description" content="Customer reviews of LaunchKit. We are new, so there are no reviews yet. Real customers can leave one, and we check every review before posting it.">
+<meta property="og:url" content="https://akimthe123.github.io/launchkit/reviews.html">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/styles.css">
+<link rel="stylesheet" href="assets/reviews.css">
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="logo" href="index.html">Launch<span>Kit</span></a><nav class="topnav" aria-label="Page"><a href="reviews.html" aria-current="page">Reviews</a><a class="btn" href="build.html" style="min-height:40px;padding:8px 16px">Build your kit</a></nav></div></header>
+<main class="wrap rv" id="top">
+<span class="pill"><i></i>Honest reviews only</span>
+<h1>Reviews</h1>
+<p class="lead">LaunchKit is new, so there are no customer reviews here yet. We would rather show you nothing than show you reviews that are not real.</p>
+
+<section aria-labelledby="rv-empty-h">
+  <div class="card rv-empty">
+    <h2 id="rv-empty-h">Be one of our first customers to leave a review.</h2>
+    <p>If you have bought a LaunchKit, we would love to hear how it went, good or bad.</p>
+    <a class="btn" href="#leave">Leave a review</a>
+  </div>
+</section>
+
+<section aria-labelledby="rv-samples-h">
+  <h2 id="rv-samples-h">How reviews will look</h2>
+  <p class="sub">The cards below are samples made by LaunchKit to show the layout. They are not real reviews, and the businesses in them are made up.</p>
+  <div class="rv-grid">
+    <article class="card rv-card">
+      <span class="rv-tag">Sample — this is how reviews will look</span>
+      <div class="rv-stars" aria-label="Sample rating: 5 out of 5 stars"><span aria-hidden="true">★★★★★</span></div>
+      <p class="rv-text">The website preview made it easy to picture my business before I paid, and I could move the sections around myself.</p>
+      <p class="rv-who">Example customer, landscaping business</p>
+    </article>
+    <article class="card rv-card">
+      <span class="rv-tag">Sample — this is how reviews will look</span>
+      <div class="rv-stars" aria-label="Sample rating: 4 out of 5 stars"><span aria-hidden="true">★★★★</span><span class="off" aria-hidden="true">★</span></div>
+      <p class="rv-text">Getting my logo, site and email set up in one place saved me a lot of back and forth. I would have liked more color options.</p>
+      <p class="rv-who">Example customer, bakery</p>
+    </article>
+    <article class="card rv-card">
+      <span class="rv-tag">Sample — this is how reviews will look</span>
+      <div class="rv-stars" aria-label="Sample rating: 5 out of 5 stars"><span aria-hidden="true">★★★★★</span></div>
+      <p class="rv-text">Easy to start. The team answered my questions by email within a day.</p>
+      <p class="rv-who">Example customer, tutoring business <span class="rv-disc">Received a free or discounted kit</span></p>
+    </article>
+  </div>
+</section>
+
+<section id="leave" aria-labelledby="rv-form-h">
+  <h2 id="rv-form-h">Leave a review</h2>
+  <div class="card rv-rules">
+    <h3>How we handle reviews</h3>
+    <ul class="check">
+      <li>Every review is checked before it is posted.</li>
+      <li>Only reviews from real customers are posted.</li>
+      <li>Reviews from people who got their kit free or discounted are labeled as such.</li>
+      <li>We do not write reviews ourselves or pay for good reviews.</li>
+    </ul>
+  </div>
+  <form class="card rv-form" id="rv-form" novalidate>
+    <fieldset class="rv-rate">
+      <legend>Your rating <span class="req">(required)</span></legend>
+      <div class="rv-starbox">
+        <input type="radio" name="rating" id="rv-s5" value="5"><label for="rv-s5"><span aria-hidden="true">★</span><span class="sr-only">5 stars</span></label>
+        <input type="radio" name="rating" id="rv-s4" value="4"><label for="rv-s4"><span aria-hidden="true">★</span><span class="sr-only">4 stars</span></label>
+        <input type="radio" name="rating" id="rv-s3" value="3"><label for="rv-s3"><span aria-hidden="true">★</span><span class="sr-only">3 stars</span></label>
+        <input type="radio" name="rating" id="rv-s2" value="2"><label for="rv-s2"><span aria-hidden="true">★</span><span class="sr-only">2 stars</span></label>
+        <input type="radio" name="rating" id="rv-s1" value="1"><label for="rv-s1"><span aria-hidden="true">★</span><span class="sr-only">1 star</span></label>
+      </div>
+      <p class="small" id="rv-rate-txt" aria-live="polite">Tap a star.</p>
+    </fieldset>
+    <label for="rv-type">Business type<select id="rv-type" name="type"><option value="">Choose one (optional)</option><option>Home services (lawn, cleaning, washing)</option><option>Food and treats</option><option>Beauty, hair and nails</option><option>Fitness and coaching</option><option>Tutoring and lessons</option><option>Pet care</option><option>Creative (photo, art, design)</option><option>Online shop or resale</option><option>Tech help</option><option>Events and DJ</option><option>Something else</option></select></label>
+    <label for="rv-name">First name or initials (optional)<input type="text" id="rv-name" name="name" maxlength="30" autocomplete="given-name" placeholder="e.g. Sam or S.K."></label>
+    <label for="rv-text">Your review <span class="req">(required)</span><textarea id="rv-text" name="text" rows="5" maxlength="1000" placeholder="What did you get, and how did it go?"></textarea></label>
+    <label class="check-row"><input type="checkbox" id="rv-bought"><span>I bought a LaunchKit plan</span></label>
+    <label for="rv-ref">Order reference (optional)<input type="text" id="rv-ref" name="ref" maxlength="30" autocapitalize="off" autocomplete="off" spellcheck="false" placeholder="e.g. LK-abc123"></label>
+    <label class="check-row"><input type="checkbox" id="rv-free"><span>I got my kit free or discounted</span></label>
+    <button class="btn block" type="submit" id="rv-send">Send my review by email</button>
+    <p class="small">This opens your email app with your review filled in, addressed to LaunchKit. Nothing is sent until you press send in your email app. If no email app opens, email <a href="mailto:jdfd79kv@mail.grokbot.com">jdfd79kv@mail.grokbot.com</a> with your review.</p>
+    <div id="rv-msg" role="status" aria-live="polite"></div>
+    <noscript><p class="msg soon">This form needs JavaScript to open your email app. You can email your rating, business type, name and review to jdfd79kv@mail.grokbot.com instead.</p></noscript>
+  </form>
+</section>
+</main>
+<footer><div class="wrap">
+<nav aria-label="Footer"><a href="index.html">Home</a><a href="index.html#pricing">Pricing</a><a href="why.html">Why LaunchKit</a><a href="reviews.html">Reviews</a><a href="refund.html">Refund policy</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><a data-support href="mailto:jdfd79kv@mail.grokbot.com">Support</a></nav>
+<div>Questions? Email <a data-support href="mailto:jdfd79kv@mail.grokbot.com">jdfd79kv@mail.grokbot.com</a></div>
+<div class="small" style="margin-top:6px">LaunchKit is operated by Akim Indyushkin, a sole proprietor based in Oregon, USA.</div>
+<div class="small" style="margin-top:8px">© <span data-year></span> LaunchKit. Easy to start; results depend on your effort.</div>
+</div></footer>
+<script src="assets/config.js"></script>
+<script src="assets/site.js"></script>
+<script src="assets/reviews.js"></script>
+<script src="assets/chat.js" defer></script>
+</body>
+</html>
