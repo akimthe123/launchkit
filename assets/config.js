@@ -21,11 +21,11 @@ window.LK = {
   // Optional one-checkout bundles (Payment Links that cover several items).
   // Paste a link URL to turn one on; leave "" to charge items one by one.
   combos: {
-    "starter+printCards": "",
-    "launch+printCards": "",
-    "launch+printBundle": "",
+    "starter+printCards": "https://buy.stripe.com/7sY3cvcgm9bP80PcCceZ20a", // $88
+    "launch+printCards": "https://buy.stripe.com/8x2fZh5RYco13Kz0TueZ20b", // $118
+    "launch+printBundle": "https://buy.stripe.com/14AdR95RY3Rv3Kz1XyeZ20c", // $148
     "launch+printIntl": "",
-    "adStarter+adExtra": ""
+    "adStarter+adExtra": "https://buy.stripe.com/fZu00jfsyco1gxl59KeZ209" // $54
   },
 
   tallyFormId: "",
