@@ -42,13 +42,22 @@
   function priceOf(k) { return KITS[k] ? KITS[k].price : EXTRAS[k].price; }
   // Payments needed. A Stripe Payment Link charges one product, so each item is its own checkout,
   // unless LK.combos has a link that covers several items at once (keys like "launch+printCards").
+  //  Combos cover part of an order too: the combo is used for the items it covers, the rest are charged one by one.
+  //  Any configured 2- or 3-item combo is considered, largest first, kit combo first in the list.
   function payments(o) {
     var LK = window.LK || {}, combos = LK.combos || {}, items = [o.kit].concat(extrasOf(o)), out = [], used = {};
-    function take(keys) { var id = keys.join('+'); if (combos[id] && keys.every(function (k) { return items.indexOf(k) > -1 && !used[k]; })) { keys.forEach(function (k) { used[k] = 1; }); out.push({ id: id, keys: keys, url: combos[id] }); } }
-    var pr = extrasOf(o).filter(function (k) { return EXTRAS[k].group === 'print'; })[0];
-    if (pr) take([o.kit, pr]);
-    if (o.ad && o.adExtra) take(['adStarter', 'adExtra']);
+    var ids = Object.keys(combos).filter(function (id) { return combos[id] && id.indexOf('+') > 0; }).sort(function (a, b) { return b.split('+').length - a.split('+').length; });
+    ids.forEach(function (id) {
+      var keys = id.split('+');
+      if (!keys.every(function (k) { return items.indexOf(k) > -1 && !used[k]; })) return;
+      // a combo counts only if it is on offer for this order: exactly these items, in canonical (item) order
+      var canon = items.filter(function (k) { return keys.indexOf(k) > -1; });
+      if (canon.join('+') !== id) return;
+      keys.forEach(function (k) { used[k] = 1; });
+      out.push({ id: id, keys: keys, url: combos[id] });
+    });
     items.forEach(function (k) { if (!used[k]) { used[k] = 1; out.push({ id: k, keys: [k], url: (LK.links || {})[k] || '' }); } });
+    out.sort(function (a, b) { return items.indexOf(a.keys[0]) - items.indexOf(b.keys[0]); }); // kit first, then extras in the order they were offered
     out.forEach(function (p) { p.price = p.keys.reduce(function (s, k) { return s + priceOf(k); }, 0); p.name = p.keys.map(function (k) { return itemName(o, k); }).join(' + '); p.isKit = p.keys.indexOf(o.kit) > -1; });
     return out;
   }
