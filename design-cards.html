@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Design your business cards · LaunchKit</title>
+<meta name="theme-color" content="#0A0B14">
+<meta name="description" content="Design your business cards before you check out. Pick a template, colors and font, and see a live preview.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="logo" href="index.html">Launch<span>Kit</span></a><a class="btn2" href="index.html#pricing" style="min-height:40px;padding:8px 14px">Pricing</a></div></header>
+<main class="wrap dz">
+<span class="pill"><i></i>Step before checkout</span>
+<h1>Design your cards</h1>
+<p class="lead" style="margin-bottom:10px">Pick a look, type your details, and watch the preview change. Then continue to checkout for <b id="plan-name">your order</b>.</p>
+<p class="small" id="plus-note" hidden>Plus already includes 100 printed cards. You can design them now, or after you pay.</p>
+
+<div class="pv" id="pv" data-side="front">
+  <div class="pv-tabs" role="group" aria-label="Card side">
+    <button type="button" class="pv-tab" data-side="front" aria-pressed="true">Front</button>
+    <button type="button" class="pv-tab" data-side="back" aria-pressed="false">Back</button>
+  </div>
+  <div class="pv-stage">
+    <canvas id="cv-front" width="1050" height="600" role="img" aria-label="Preview of the front of your card"></canvas>
+    <canvas id="cv-back" width="1050" height="600" role="img" aria-label="Preview of the back of your card"></canvas>
+  </div>
+</div>
+
+<section aria-labelledby="s1"><h2 id="s1"><b>1</b>Pick a template</h2><div id="tpl-grid"></div></section>
+
+<section aria-labelledby="s2"><h2 id="s2"><b>2</b>Pick your colors</h2>
+  <div id="sw-grid"><button type="button" class="sw" id="sw-custom" aria-label="Custom colors"><span>Custom</span></button></div>
+  <div id="custom-row" hidden>
+    <label>Background <input type="color" id="c-bg" value="#ffffff"></label>
+    <label>Accent <input type="color" id="c-ac" value="#7c6cff"></label>
+  </div>
+</section>
+
+<section aria-labelledby="s3"><h2 id="s3"><b>3</b>Pick a font style</h2><div id="font-grid"></div>
+  <p class="small" style="margin-top:8px">Fonts can look a little different on different phones. The proof we send is what counts.</p>
+</section>
+
+<section aria-labelledby="s4"><h2 id="s4"><b>4</b>Your details</h2>
+  <div class="fields">
+    <label class="full">Business name<input type="text" id="f-biz" autocomplete="organization" placeholder="Your Business"></label>
+    <label>Your name<input type="text" id="f-name" autocomplete="name" placeholder="Your Name"></label>
+    <label>Title (optional)<input type="text" id="f-title" autocomplete="off" placeholder="Owner"></label>
+    <label>Phone (optional)<input type="tel" id="f-phone" autocomplete="tel" inputmode="tel" placeholder="(555) 123-4567"></label>
+    <label>Email (optional)<input type="email" id="f-email" autocomplete="email" inputmode="email" placeholder="you@example.com"></label>
+    <label class="full">Website or social handle (optional)<input type="text" id="f-web" autocomplete="off" autocapitalize="none" placeholder="@yourhandle"></label>
+    <label class="full">Short tagline (optional)<input type="text" id="f-tag" autocomplete="off" placeholder="A short tagline goes here"></label>
+    <div class="full"><label>Logo (optional)<input type="file" id="f-logo" accept="image/png,image/jpeg,image/webp,image/gif,image/svg+xml"></label>
+      <p class="small logo-note"><b>Preview only.</b> Your logo is not uploaded anywhere. After checkout we email you, and you reply with your logo file attached.</p>
+      <p class="small logo-note" id="logo-msg" role="status"></p>
+      <button type="button" class="btn2" id="logo-clear" hidden style="min-height:40px;padding:8px 14px;margin-top:6px">Remove logo from preview</button></div>
+  </div>
+</section>
+
+<section aria-labelledby="s5"><h2 id="s5"><b>5</b>Looks good?</h2>
+  <div class="card honest"><h3>Before you pay</h3><p>This is a preview, not a final print file. After you pay we email you, then send you a <b>proof to approve before we print anything</b>. You can ask for changes at that stage.</p></div>
+  <div class="actions">
+    <button type="button" class="btn block" id="go">Looks good, continue to checkout</button>
+    <div id="go-msg" role="status" aria-live="polite"></div>
+    <button type="button" class="btn2 block" id="dl">Download my design (PNG)</button>
+    <a class="btn2 block" id="email-design" href="#">Email my design to us instead</a>
+  </div>
+  <p class="small" style="margin-top:12px">Your design is saved on this device only. When you check out, a short code of your template, colors and font goes along with your order so we can match them. Your text details stay in your browser until you email them to us.</p>
+</section>
+</main>
+<footer><div class="wrap">
+<nav aria-label="Footer"><a href="index.html">Home</a><a href="index.html#pricing">Pricing</a><a href="refund.html">Refund policy</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><a data-support href="#">Support</a></nav>
+<div>Questions? Email <a data-support href="#"></a></div>
+<div class="small" style="margin-top:8px">© <span data-year></span> LaunchKit. Easy to start; results depend on your effort.</div>
+</div></footer>
+<script src="assets/config.js"></script>
+<script src="assets/site.js"></script>
+<script src="assets/designer.js"></script>
+</body>
+</html>

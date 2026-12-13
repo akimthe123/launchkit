@@ -119,3 +119,56 @@ ul.check{align-content:start}
 
 /* Public preview: checkout opening soon */
 .soon-btn { font-size: 14px; }
+
+/* Card designer */
+.dz{max-width:760px;padding-top:20px}
+.dz h1{font-size:clamp(30px,8vw,44px);margin:10px 0 8px}
+.pv{position:sticky;top:58px;z-index:10;margin:0 -20px 18px;padding:12px 20px;background:rgba(10,11,20,.96);border-bottom:1px solid var(--line);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.pv-tabs{display:flex;gap:8px;margin-bottom:10px}
+.pv-tab{flex:1;min-height:40px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink2);font-weight:700;font-size:15px;cursor:pointer}
+.pv-tab[aria-pressed=true]{background:var(--accbg);color:#fff;border-color:transparent}
+.pv-stage{display:grid;gap:10px;justify-items:center}
+.pv canvas{width:min(100%,330px);aspect-ratio:7/4;height:auto;border-radius:10px;box-shadow:0 14px 40px -14px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.12);display:block}
+.pv[data-side=front] #cv-back,.pv[data-side=back] #cv-front{display:none}
+.dz section{padding:26px 0 0}
+.dz h2{font-size:21px;margin:0 0 12px;letter-spacing:-.02em}
+.dz h2 b{display:inline-flex;width:26px;height:26px;border-radius:50%;align-items:center;justify-content:center;background:var(--accbg);color:#fff;font-size:13px;margin-right:8px;vertical-align:2px}
+#tpl-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tpl{display:grid;gap:6px;padding:8px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font-weight:700;font-size:14px}
+.tpl canvas{width:100%;height:auto;aspect-ratio:7/4;border-radius:6px;display:block}
+.tpl[aria-pressed=true],.sw[aria-pressed=true],.font-btn[aria-pressed=true]{border-color:var(--acc2);box-shadow:0 0 0 3px rgba(185,177,255,.28)}
+#sw-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.sw{min-height:58px;border-radius:14px;border:2px solid var(--line);cursor:pointer;color:#fff;font-size:11px;font-weight:800;display:flex;align-items:flex-end;justify-content:center;padding:0 0 5px}
+.sw span{background:rgba(0,0,0,.6);padding:1px 6px;border-radius:6px}
+#sw-custom{background:conic-gradient(red,yellow,lime,cyan,blue,magenta,red)}
+#custom-row{display:flex;gap:16px;margin-top:12px;flex-wrap:wrap}
+#custom-row[hidden]{display:none}
+#custom-row label{display:flex;align-items:center;gap:10px}
+input[type=color]{width:56px;height:44px;padding:2px;border-radius:10px;border:1px solid var(--line);background:var(--card)}
+#font-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.font-btn{min-height:54px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-size:17px;cursor:pointer}
+.dz input[type=tel],.dz input[type=url]{width:100%;padding:14px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.07);color:var(--ink);font-size:16px;font-family:inherit}
+.dz input[type=file]{color:var(--ink2);font-size:15px;max-width:100%}
+.dz .fields{display:grid;gap:12px}
+.dz .actions{display:grid;gap:10px;margin-top:22px}
+.dz .logo-note{margin:6px 0 0}
+.td{width:100%;border-collapse:collapse;font-size:15px;margin:10px 0}
+.td th,.td td{text-align:left;padding:8px 6px;border-top:1px solid var(--line);vertical-align:top}
+.td th{width:36%;color:var(--ink)}.td td{color:var(--ink2);word-break:break-word}
+.mini{display:grid;gap:10px;grid-template-columns:1fr 1fr;margin:10px 0}
+.mini canvas{width:100%;height:auto;aspect-ratio:7/4;border-radius:8px;box-shadow:0 0 0 1px rgba(255,255,255,.14)}
+.plusline{font-size:13px;color:var(--ink2);margin:10px 0 0;text-align:center}
+.plusline a{color:var(--acc2);font-weight:700}
+@media (min-width:720px){
+  .pv-tabs{display:none}
+  .pv-stage{grid-template-columns:1fr 1fr}
+  .pv[data-side] #cv-back,.pv[data-side] #cv-front{display:block}
+  #tpl-grid{grid-template-columns:repeat(3,1fr)}
+  #sw-grid{grid-template-columns:repeat(8,1fr)}
+  .dz .fields{grid-template-columns:1fr 1fr}
+  .dz .fields .full{grid-column:1/-1}
+}
+
+
+@media (max-width:719px){.pv{padding:8px 20px}.pv-tabs{margin-bottom:8px}.pv-tab{min-height:34px;font-size:14px}.pv canvas{width:min(100%,250px)}}
+

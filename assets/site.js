@@ -24,6 +24,7 @@
       buys[j].classList.add('soon-btn');
       continue;
     }
+    if (key === 'printCards' || key === 'printBundle' || key === 'printIntl') { buys[j].href = 'design-cards.html?plan=' + key; buys[j].textContent = 'Design & buy'; continue; }
     if (url) { buys[j].href = url; buys[j].rel = 'noopener'; }
     else { buys[j].removeAttribute('href'); buys[j].setAttribute('aria-disabled', 'true'); buys[j].classList.add('off'); buys[j].textContent = 'Coming soon'; }
   }

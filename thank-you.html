@@ -20,6 +20,14 @@
 <div class="card"><span class="num">2</span><h3>Watch for our email</h3><p>Within 1 business day we email you from <a data-support href="#"></a> with a few quick questions about your business. Check your spam folder too.</p></div>
 <div class="card"><span class="num">3</span><h3>We build, you check</h3><p>We aim to deliver digital kits within 7 business days after you answer. You review everything and ask for changes. Printed items ship after you approve the proof.</p></div>
 </div>
+<div class="card honest" id="my-design" hidden style="margin-top:22px">
+<h3>Your card design</h3>
+<p>We saved this on your device. Tap the button to email it to us in one go. Attach your logo file if you have one. <b>You’ll see a proof before we print.</b></p>
+<div class="mini"><canvas id="d-front" width="1050" height="600" aria-label="Front of your card"></canvas><canvas id="d-back" width="1050" height="600" aria-label="Back of your card"></canvas></div>
+<table class="td"><tbody id="d-list"></tbody></table>
+<p style="display:grid;gap:10px"><a class="btn block" id="d-mail" href="#">Email my design to LaunchKit</a><a class="btn2 block" id="d-edit" href="design-cards.html">Change my design</a></p>
+</div>
+<p id="no-design" hidden style="margin-top:22px">Ordered printed cards or Plus? You can <a href="design-cards.html?plan=plus">design your cards here</a> and email us the details.</p>
 <p style="margin-top:22px">Changed your mind? Email us before we start building and you get a full refund. See the <a href="refund.html">refund policy</a>.</p>
 <p class="small" id="ref"></p>
 <p style="margin-top:18px"><a class="btn" href="index.html">Back to LaunchKit</a></p>
@@ -32,5 +40,6 @@
 </div></footer>
 <script src="assets/config.js"></script>
 <script src="assets/site.js"></script>
+<script src="assets/designer.js"></script>
 </body>
 </html>
