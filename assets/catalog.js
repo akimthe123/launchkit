@@ -14,7 +14,8 @@
     printBundle: { code: 'C2', group: 'print', name: '100 cards + 50 flyers', price: 69, desc: 'Printed with your design. Shipped to a US address.', plusName: 'Extra print pack: 100 more cards + 50 flyers', plusDesc: 'On top of the 100 cards in Plus. Shipped to a US address.', cards: true },
     printIntl: { code: 'C3', group: 'print', name: 'International print pack', price: 89, desc: '100 cards + 50 flyers, shipped to an address outside the US.', cards: true },
     adStarter: { code: 'A1', group: 'ad', name: 'Ad Starter (Meta: Facebook + Instagram)', price: 39, desc: 'We write 1 ad and suggest audience settings. You run it in your own ad account. Ad spend is not included and goes to Meta, not us.' },
-    adExtra: { code: 'A2', group: 'ad', name: 'Ad Starter: 1 extra platform', price: 15, desc: 'The same ad, adapted for one more platform.', needs: 'adStarter' }
+    adExtra: { code: 'A2', group: 'ad', name: 'Ad Starter: 1 extra platform', price: 15, desc: 'The same ad, adapted for one more platform.', needs: 'adStarter' },
+    aiChat: { code: 'AI', group: 'chat', name: 'AI chat for your site', price: 3, desc: "A chat bubble on your website that answers visitors' questions about your business, 24/7. It runs on a free AI service with a daily limit; when that's reached it switches to your preset FAQ answers until the next day. AI can make mistakes, so it tells visitors to contact you directly for anything important." }
   };
   var PLATFORMS = ['TikTok', 'Google', 'Snapchat', 'Pinterest'];
   var KEY = 'lk_order_v1';
@@ -35,6 +36,7 @@
     var pr = o.print;
     if (pr && EXTRAS[pr] && !(o.kit === 'plus' && pr !== 'printBundle')) out.push(pr);
     if (o.ad) { out.push('adStarter'); if (o.adExtra) out.push('adExtra'); }
+    if (o.aiChat) out.push('aiChat');
     return out;
   }
   function total(o) { var t = KITS[o.kit] ? KITS[o.kit].price : 0; extrasOf(o).forEach(function (k) { t += EXTRAS[k].price; }); return t; }
