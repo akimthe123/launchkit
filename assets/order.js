@@ -3,7 +3,7 @@
   'use strict';
   var S = window.LKShop, C = window.LKCards, LK = window.LK || {};
   var $ = function (id) { return document.getElementById(id); };
-  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&', '<': '<', '>': '>', '"': '"', "'": '&#39;' }[c]; }); }
   var m = location.search.match(/session_id=([A-Za-z0-9_]+)/), sid = m ? m[1] : '';
   var tail = sid ? sid.replace(/[^A-Za-z0-9]/g, '').slice(-14) : '';
   if (tail) $('ref').textContent = 'Order reference: ' + tail.slice(-10) + ' (mention it if you email us).';
@@ -28,6 +28,7 @@
   $('ty-intro').textContent = unpaid.length
     ? 'Your kit is paid. Stripe takes one item per checkout, so tap each extra below. Skip any you changed your mind on; you’re only charged for what you pay here.'
     : 'Everything in your order is paid. Here’s what you got.';
+  var gate = { ok: !!o.agreed };
   var ul = $('ty-items'); ul.innerHTML = '';
   pays.forEach(function (p) {
     var li = document.createElement('li'), done = p.keys.every(function (k) { return o.paid[k]; });
@@ -35,12 +36,29 @@
     if (done) { var s = document.createElement('span'); s.className = 'ty-paid'; s.textContent = '✓ Paid'; li.appendChild(s); }
     else {
       var url = S.checkoutUrl(o, p, kitTail), a = document.createElement('a');
-      a.className = 'btn'; a.textContent = 'Pay ' + S.money(p.price); a.href = url || '#'; a.setAttribute('data-pay', p.id);
-      a.addEventListener('click', function (e) { if (!url) { e.preventDefault(); return; } o.pending = p.id; S.save(o); });
+      a.className = 'btn' + (gate.ok ? '' : ' off'); a.textContent = 'Pay ' + S.money(p.price); a.href = url || '#'; a.setAttribute('data-pay', p.id);
+      a.addEventListener('click', function (e) { if (!url || !gate.ok) { e.preventDefault(); return; } o.pending = p.id; o.agreed = o.agreed || Date.now(); S.save(o); });
       li.appendChild(a);
     }
     ul.appendChild(li);
   });
+
+  // consent for extras: the same two boxes as the builder, unless they were already ticked there
+  var cons = $('ty-consent');
+  if (cons && unpaid.length) {
+    if (gate.ok) cons.innerHTML = '<p class="small">You agreed to the terms, the refund policy and the age confirmation at checkout. Paying for an extra here is covered by the same terms.</p>';
+    else {
+      cons.innerHTML = '<p class="small">Before you pay for an extra, please confirm:</p>' +
+        '<label class="check-row agree"><input type="checkbox" id="ty-agree"><span>I’ve read the <a href="refund.html" target="_blank">refund policy</a> and <a href="terms.html" target="_blank">terms</a>.</span></label>' +
+        '<label class="check-row agree" style="margin-top:8px"><input type="checkbox" id="ty-age"><span>I’m 18 or older, or I’m a parent/guardian buying for my teen (13+) and agree to the Terms for them.</span></label>';
+      var c1 = $('ty-agree'), c2 = $('ty-age');
+      var syncGate = function () {
+        gate.ok = c1.checked && c2.checked;
+        Array.prototype.forEach.call(ul.querySelectorAll('a[data-pay]'), function (b) { b.classList.toggle('off', !gate.ok); });
+      };
+      c1.addEventListener('change', syncGate); c2.addEventListener('change', syncGate);
+    }
+  }
 
   // details + email
   var K = S.KITS[o.kit], pal = o.p === 'x' ? 'Custom (' + o.bg + ' / ' + o.ac + ')' : C ? C.PALETTES[o.p - 1].n : '', fnt = C ? C.FONTS[(o.f || 1) - 1].n : '';
