@@ -251,3 +251,9 @@ details{padding:4px 0}
 #kits:empty{min-height:1080px}
 @media (min-width:720px){#kits:empty{min-height:440px}}
 main .small a:not(.btn):not(.btn2){padding:15px 3px}
+.card h2.hc{margin:0 0 4px;font-size:18px;letter-spacing:0;line-height:1.55}
+/* Reserve space for JS-built lists on the Why page (avoids layout shift) */
+#why-kits:empty{min-height:1550px}
+#why-extras:empty{min-height:880px}
+@media (min-width:720px){#why-kits:empty{min-height:1400px}#why-extras:empty{min-height:500px}}
+@media (min-width:960px){#why-kits:empty{min-height:574px}#why-extras:empty{min-height:383px}}
