@@ -5,7 +5,7 @@
   if (!S || !C) return;
   var $ = function (id) { return document.getElementById(id); };
   function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
-  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '\u0026amp;', '<': '\u0026lt;', '>': '\u0026gt;', '"': '\u0026quot;', "'": '&#39;' }[c]; }); }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '\u0026amp;', '<': '\u0026lt;', '>': '\u0026gt;', '"': '\u0026quot;', "'": '\u0026#39;' }[c]; }); }
   function clean(s, n) { return String(s == null ? '' : s).replace(/[\u0000-\u001f\u007f]/g, ' ').replace(/\s+/g, ' ').replace(/^\s+/, '').slice(0, n); }
 
   var TYPES = [
@@ -25,7 +25,8 @@
 
   function fresh(prev) {
     var o = { v: 1, ref: S.newRef(), kit: '', biz: '', type: 'service', city: '', tag: '', handle: '', p: 1, bg: '#0F1226', ac: '#7C6CFF', f: 1, t: 1, name: '', title: '', phone: '', email: '', print: '', ad: false, adExtra: false, platform: 'TikTok', paid: {}, pending: '', created: Date.now() };
-    if (prev) ['biz', 'type', 'city', 'tag', 'handle', 'p', 'bg', 'ac', 'f', 't', 'name', 'title', 'phone', 'email'].forEach(function (k) { if (prev[k] != null) o[k] = prev[k]; });
+    if (prev) ['biz', 'type', 'city', 'tag', 'handle', 'p', 'bg', 'ac', 'f', 't', 'name', 'title', 'phone', 'email', 'about'].forEach(function (k) { if (prev[k] != null) o[k] = prev[k]; });
+    if (prev) { try { if (prev.services) o.services = JSON.parse(JSON.stringify(prev.services)); if (prev.layout) o.layout = JSON.parse(JSON.stringify(prev.layout)); } catch (e) { /* ignore */ } }
     return o;
   }
   var saved = S.load();
@@ -72,6 +73,18 @@
     kitsBox.appendChild(b);
   });
 
+  // ---------- live website builder ----------
+  var SB = window.LKSite ? window.LKSite.create({
+    o: o, persist: persist, typeOf: function () { return typeOf(o); }, bizName: bizName, tagline: tagline, font: font, ink: ink, initials: initials, siteAddr: siteAddr,
+    kitKey: function () { return o.kit; }, defaultEmail: function () { return kit() && kit().domain ? 'hello@' + sl() + '.com' : 'Your email'; },
+    setField: function (k, v) {
+      o[k] = v; if (k === 'biz' && !handleTouched) o.handle = '';
+      var id = 'f-' + k, e = $(id); if (e && e.value !== v) e.value = v;
+      persist();
+    },
+    changed: function () { render(); }
+  }) : null;
+
   // ---------- step 2: fields ----------
   var typeSel = $('f-type');
   TYPES.forEach(function (t) { var op = el('option', null, t.n); op.value = t.k; typeSel.appendChild(op); });
@@ -87,6 +100,11 @@
       persist(); render();
     });
   });
+  var fsv = $('f-services'), fab = $('f-about');
+  fsv.value = (o.services || []).join('\n'); fab.value = o.about || '';
+  fsv.addEventListener('input', function () { o.services = fsv.value.split('\n').map(function (x) { return clean(x, 40); }).filter(function (x) { return x.trim(); }).slice(0, 6); persist(); render(); });
+  fab.addEventListener('input', function () { o.about = clean(fab.value, 300); persist(); render(); });
+  fsv.addEventListener('blur', function () { render(); });
   // colors
   var sw = $('sw-grid');
   C.PALETTES.forEach(function (p, i) {
@@ -116,9 +134,9 @@
   });
 
   // ---------- previews ----------
-  var curPane = 'site';
+  var curPane = 'brand';
   function panes() {
-    var p = [['site', 'Website'], ['brand', 'Logo & email'], ['social', 'Social bios']];
+    var p = [['brand', 'Logo \u0026 email'], ['social', 'Social bios']];
     if (kit() && kit().posts) p.push(['posts', 'Posts']);
     if (hasCards()) p.push(['cards', 'Cards']);
     if (o.ad) p.push(['ad', 'Ad']);
@@ -126,7 +144,7 @@
   }
   function renderTabs() {
     var list = panes(), box = $('pvtabs'); box.innerHTML = '';
-    if (!list.some(function (x) { return x[0] === curPane; })) curPane = 'site';
+    if (!list.some(function (x) { return x[0] === curPane; })) curPane = 'brand';
     list.forEach(function (x) {
       var b = el('button', 'pvtab', x[1]); b.type = 'button'; b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', x[0] === curPane ? 'true' : 'false'); b.dataset.pane = x[0];
       b.addEventListener('click', function () { curPane = x[0]; renderTabs(); });
@@ -136,22 +154,15 @@
     for (var i = 0; i < ps.length; i++) ps[i].hidden = ps[i].dataset.pane !== curPane;
   }
   function logoHTML(size) {
+    if (SB) return SB.logoHTML(size);
     var f = font();
     return '<span class="lmark" style="width:' + size + 'px;height:' + size + 'px;background:' + o.ac + ';color:' + ink(o.ac) + ';font-family:' + esc(f.css) + ';font-weight:' + f.w + ';font-size:' + Math.round(size * 0.42) + 'px">' + esc(initials()) + '</span>';
   }
   function renderSite() {
-    var K = kit() || S.KITS.starter, t = typeOf(o), f = font(), bg = o.bg, fg = ink(bg), ac = o.ac;
-    $('mp-url').textContent = '🔒 ' + siteAddr();
-    var contact = K.domain ? 'hello@' + sl() + '.com' : 'Contact form on your site';
-    $('mp-site').style.background = bg; $('mp-site').style.color = fg;
-    $('mp-site').innerHTML =
-      '<div class="ms-nav">' + logoHTML(26) + '<b style="font-family:' + esc(f.css) + ';font-weight:' + f.w + '">' + esc(bizName()) + '</b></div>' +
-      '<div class="ms-pages">' + K.pages.map(function (p, i) { return '<span' + (i === 0 ? ' class="on" style="border-color:' + ac + '"' : '') + '>' + esc(p) + '</span>'; }).join('') + '</div>' +
-      '<div class="ms-hero"><h4 style="font-family:' + esc(f.css) + ';font-weight:' + f.w + '">' + esc(bizName()) + '</h4><p>' + esc(tagline()) + (o.city.trim() ? ' · ' + esc(o.city.trim()) : '') + '</p>' +
-      '<span class="ms-btn" style="background:' + ac + ';color:' + ink(ac) + '">' + esc(t.cta) + '</span></div>' +
-      '<div class="ms-sv">' + t.sv.map(function (s) { return '<div style="border-color:' + ac + '55"><i style="background:' + ac + '"></i>' + esc(s) + '</div>'; }).join('') + '</div>' +
-      '<div class="ms-foot">' + esc(contact) + '</div>';
-    $('site-note').textContent = (K.domain ? 'Your own domain for year 1 (we pick the closest free name if ' + sl() + '.com is taken). ' : 'Starter uses a free web address. Get your own .com with Launch Kit or Plus. ') + K.pages.length + (K.pages.length === 1 ? ' page.' : ' pages.');
+    var K = kit() || S.KITS.starter;
+    if (SB) SB.refresh();
+    var n = $('site-note');
+    if (n) n.textContent = (K.domain ? 'Your own domain for year 1 (we pick the closest free name if ' + sl() + '.com is taken). ' : 'Starter uses a free web address. Get your own .com with Launch Kit or Plus. ') + 'Your kit includes ' + K.pages.length + (K.pages.length === 1 ? ' page' : ' pages') + '; the sections above make up your home page.';
   }
   function renderBrand() {
     var f = font(), em = emails(), K = kit();
@@ -236,6 +247,15 @@
   }
 
   // ---------- step 4: summary ----------
+  function websiteSummary() {
+    if (!window.LKSite) return '';
+    var D = window.LKSite.describe(o, { sv: typeOf(o).sv, cta: typeOf(o).cta }), r = '';
+    function row(a, v) { if (v) r += '<tr><th>' + esc(a) + '</th><td style="text-align:left">' + esc(v) + '</td></tr>'; }
+    row('Style', D.style); row('Section order', D.order.join(', ')); row('Hidden sections', D.hidden.join(', '));
+    row('Services', D.services.join(', ') + (D.servicesSuggested ? ' (suggestions for your business type)' : '')); row('About text', D.about); row('Button text', D.cta);
+    row('Section titles you changed', D.titles.join('; ')); row('Logo', D.logo);
+    return '<h3 style="margin-top:18px">Your website layout</h3><table class="td" id="sum-site"><tbody>' + r + '</tbody></table>';
+  }
   function renderSummary() {
     var K = kit(); if (!K) return;
     var pays = S.payments(o), ex = S.extrasOf(o), tot = S.total(o);
@@ -243,6 +263,7 @@
     ex.forEach(function (k) { rows += '<tr><th>' + esc(S.itemName(o, k)) + (k === 'adExtra' ? ' (' + esc(o.platform) + ')' : '') + '</th><td>' + S.money(S.EXTRAS[k].price) + '</td></tr>'; });
     $('sum').innerHTML = '<h3>Your order</h3><p class="small">For <b>' + esc(bizName()) + '</b> · ' + esc(o.p === 'x' ? 'Custom' : C.PALETTES[o.p - 1].n) + ' colors · ' + esc(font().n) + ' font</p>' +
       '<table class="td sumt"><tbody>' + rows + '<tr class="tot"><th>Total</th><td>' + S.money(tot) + '</td></tr></tbody></table>' +
+      websiteSummary() +
       '<p class="small">One-time, in US dollars. No subscription. ' + (K.domain ? 'After year 1, your domain renews with the registrar and is billed to you.' : '') + '</p>' +
       '<p class="small"><a href="#step1" data-go="1">Change kit</a> · <a href="#step2" data-go="2">Change design</a> · <a href="#step3" data-go="3">Change extras</a></p>';
     var h = '<h3>How paying works</h3>';
@@ -260,7 +281,7 @@
 
   // ---------- flow ----------
   var shown = 1;
-  function show(n) { if (n > shown) shown = n; for (var i = 2; i <= 4; i++) $('step' + i).hidden = i > shown; renderBar(); }
+  function show(n) { if (n > shown) shown = n; for (var i = 2; i <= 4; i++) $('step' + i).hidden = i > shown; renderBar(); if (SB && shown >= 2 && kit()) SB.refresh(); }
   function scrollTo(id) { var e = $(id); if (e && e.scrollIntoView) setTimeout(function () { e.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 30); }
   function needBiz(msgId) { if (o.biz.trim()) return true; var m = $(msgId) || $('msg2'); m.className = 'msg err'; m.textContent = 'Add your business name first. Everything in your preview uses it.'; show(2); scrollTo('step2'); setTimeout(function () { $('f-biz').focus(); }, 350); return false; }
   $('to3').addEventListener('click', function () { if (!needBiz('msg2')) return; $('msg2').className = ''; $('msg2').textContent = ''; show(3); scrollTo('step3'); });
@@ -296,16 +317,23 @@
   });
 
   function pressed(sel, attr, val) { var b = document.querySelectorAll(sel); for (var i = 0; i < b.length; i++) b[i].setAttribute('aria-pressed', String(b[i].dataset[attr] === String(val))); }
+  function pushFields() {
+    Object.keys(FIELDS).forEach(function (id) { var e = $(id), v = o[FIELDS[id][0]] || ''; if (e !== document.activeElement && e.value !== v) e.value = v; });
+    var sv = (o.services || []).join('\n'); if ($('f-services') !== document.activeElement && $('f-services').value !== sv) $('f-services').value = sv;
+    if ($('f-about') !== document.activeElement && $('f-about').value !== (o.about || '')) $('f-about').value = o.about || '';
+  }
   function render() {
     var ks = document.querySelectorAll('.kit');
     for (var i = 0; i < ks.length; i++) { var on = ks[i].dataset.kit === o.kit; ks[i].setAttribute('aria-checked', String(on)); ks[i].classList.toggle('on', on); ks[i].querySelector('.kit-pick').textContent = on ? '✓ Selected' : 'Choose ' + S.KITS[ks[i].dataset.kit].name; }
     pressed('#sw-grid .sw', 'p', o.p); pressed('#font-grid .font-btn', 'f', o.f); pressed('#tpl-grid .tpl', 't', o.t);
+    pushFields();
     $('f-tag').placeholder = typeOf(o).tag; $('f-handle').placeholder = '@' + sl();
     var st = document.querySelectorAll('.bk-steps li');
     for (var j = 0; j < st.length; j++) st[j].classList.toggle('on', +st[j].dataset.s <= shown);
     if (!kit()) { renderBar(); return; }
     renderTabs(); renderSite(); renderBrand(); renderSocial(); if (kit().posts) renderPosts(); renderCards(); if (o.ad) renderAd(); renderIncl(); renderExtras(); renderSummary(); renderBar();
   }
+  if (SB) SB.init();
   if (o.kit) { show(o.biz ? 3 : 2); }
   render();
   if (o.kit && qs.get('kit')) scrollTo('step2');
