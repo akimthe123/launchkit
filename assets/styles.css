@@ -226,3 +226,27 @@ footer a:focus-visible{outline-offset:3px}
 .pay-note h3{margin:0 0 6px}
 .op-line{margin-top:6px}
 @media (min-width:900px){.ex-grid{grid-template-columns:repeat(3,1fr)}}
+
+/* QA pass: tap targets, small text, helpers (replace inline styles) */
+.logo{display:inline-flex;align-items:center;min-height:44px}
+.topnav .btn,.topnav .btn2{min-height:44px;padding:8px 14px}
+footer nav{gap:0 18px;margin-bottom:6px}
+footer nav a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:0 4px}
+main p a:not(.btn):not(.btn2),main li a,main td a,details p a,footer div a,.doc a,.bk .small a{padding:14px 3px}
+.small a{padding:15px 3px}
+summary{padding:10px 0}
+details{padding:4px 0}
+@media (min-width:960px){#navmenu a{padding:10px 0}#navmenu a.btn{min-height:44px;padding:8px 16px}}
+.ex-badge{font-size:12px}
+.ex-foot{font-size:12px}
+.hero-fig{margin:0}
+.extras-h{margin:30px 0 4px;font-size:20px}
+.extras-sub{margin-bottom:14px}
+.mt8{margin-top:8px}.mt12{margin-top:12px}.mt14{margin-top:14px}.mt16{margin-top:16px}.mt18{margin-top:18px}.mt22{margin-top:22px}
+.h2-tight{margin:0 0 6px}
+.two ul.check{margin:8px 0 0}
+.age-note{margin:6px 0 0 28px}
+.copyline{margin-top:8px}
+/* Reserve space for JS-built kit cards so the footer does not jump (layout shift) */
+#kits:empty{min-height:1080px}
+@media (min-width:720px){#kits:empty{min-height:440px}}
