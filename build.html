@@ -14,6 +14,7 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/styles.css">
 <link rel="stylesheet" href="assets/build.css">
+<link rel="stylesheet" href="assets/sitebuilder.css">
 </head>
 <body class="bk-body">
 <header class="top"><div class="wrap"><a class="logo" href="index.html">Launch<span>Kit</span></a><a class="btn2" href="index.html#pricing" style="min-height:40px;padding:8px 14px">Compare kits</a></div></header>
@@ -41,6 +42,10 @@
     <label>What kind of business?<select id="f-type"></select></label>
     <label>City or area (optional)<input type="text" id="f-city" maxlength="30" autocomplete="address-level2" placeholder="e.g. Portland, OR"></label>
     <label class="full">Short tagline<input type="text" id="f-tag" maxlength="70" placeholder="What you do, in a few words"></label>
+    <label>Phone (optional)<input type="tel" id="f-phone" maxlength="24" autocomplete="tel" inputmode="tel" placeholder="(555) 123-4567"></label>
+    <label>Email shown on your site (optional)<input type="email" id="f-email" maxlength="60" autocomplete="email" inputmode="email" placeholder="you@example.com"></label>
+    <label class="full">Services you offer <span class="req">(one per line, up to 6)</span><textarea id="f-services" rows="3" maxlength="260" placeholder="Leave blank to start with ideas for your business type"></textarea></label>
+    <label class="full">About your business <span class="req">(optional)</span><textarea id="f-about" rows="3" maxlength="300" placeholder="A few sentences about you and what you do"></textarea></label>
     <label class="full">Social handle you want<input type="text" id="f-handle" maxlength="30" autocapitalize="none" autocomplete="off" spellcheck="false" placeholder="@yourbiz"></label>
   </div>
   <h3 class="bk-h3">Colors</h3>
@@ -52,11 +57,25 @@
   <h3 class="bk-h3">Font style</h3>
   <div id="font-grid" class="bk-fonts"></div>
 
-  <h3 class="bk-h3">Preview of what you get</h3>
-  <p class="small" style="margin-top:-4px">A mock-up to show the style and what’s included. We build the real thing from your answers after you order, and you approve it.</p>
+  <h3 class="bk-h3">Your website, live</h3>
+  <p class="sb-hint">Watch it build as you type. Tap any text in the preview to edit it. Drag the ⠿ handle (or use the ↑ ↓ buttons) to move a section, and hide the ones you don’t want. It’s a mock-up of the starting layout: we build the real site from it after you order, and you approve it before it goes live.</p>
+  <div class="sb-layout">
+    <div class="sb-main">
+      <div class="sb-bar0"><div class="sb-segs" id="sb-modes" role="group" aria-label="Preview size"></div></div>
+      <div class="sb-styles" id="sb-styles" role="group" aria-label="Layout style"></div>
+      <div class="sb-frame" id="sb-frame"></div>
+      <p class="sb-note center" id="site-note"></p>
+    </div>
+    <div class="sb-side">
+      <div class="sb-panel"><h3>Sections</h3><div class="sbp-list" id="sb-sections"></div><div class="sb-add" id="sb-add"></div>
+        <label class="sb-tools"><input type="checkbox" id="sb-toolschk" checked> Show move buttons in the preview</label></div>
+      <div class="sb-panel"><h3>Logo</h3><div class="sb-logos" id="sb-logos"></div><input type="file" id="sb-logo-file" accept="image/png,image/jpeg,image/webp" hidden><p id="sb-logo-msg" role="status" aria-live="polite"></p></div>
+    </div>
+  </div>
+  <div id="sb-live" class="sr-only" role="status" aria-live="polite"></div>
+  <h3 class="bk-h3">More of your kit</h3>
   <div class="pvtabs" role="tablist" id="pvtabs"></div>
   <div class="pvpanes" id="pvpanes">
-    <div class="pane" data-pane="site"><div class="mock-phone"><div class="mp-url" id="mp-url"></div><div class="mp-screen" id="mp-site"></div></div><p class="small center" id="site-note"></p></div>
     <div class="pane" data-pane="brand"><div class="brand-box" id="brand-box"></div></div>
     <div class="pane" data-pane="social"><div id="social-box"></div></div>
     <div class="pane" data-pane="posts"><div id="posts-box"></div></div>
@@ -68,10 +87,8 @@
         <div class="fields" style="margin-top:12px">
           <label>Name on card<input type="text" id="f-name" maxlength="40" autocomplete="name" placeholder="Your Name"></label>
           <label>Title (optional)<input type="text" id="f-title" maxlength="40" placeholder="Owner"></label>
-          <label>Phone (optional)<input type="tel" id="f-phone" maxlength="24" autocomplete="tel" inputmode="tel" placeholder="(555) 123-4567"></label>
-          <label>Email (optional)<input type="email" id="f-email" maxlength="60" autocomplete="email" inputmode="email" placeholder="you@example.com"></label>
         </div>
-        <p class="small">You get a proof to approve before anything prints. Logo? Send it when we email you.</p>
+        <p class="small">Your phone and email from above go on the cards too. You get a proof to approve before anything prints. Logo? Send it when we email you.</p>
       </div>
     </div>
     <div class="pane" data-pane="ad"><div id="ad-box"></div></div>
@@ -120,6 +137,7 @@
 <script src="assets/site.js"></script>
 <script src="assets/designer.js"></script>
 <script src="assets/catalog.js"></script>
+<script src="assets/sitebuilder.js"></script>
 <script src="assets/build.js"></script>
 <script src="assets/chat.js" defer></script>
 </body>
