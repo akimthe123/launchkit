@@ -3,13 +3,13 @@
   'use strict';
   var SECS = {
     nav: { n: 'Header', menu: '' }, hero: { n: 'Hero', req: 1 }, services: { n: 'Services', menu: 'Services' }, about: { n: 'About', menu: 'About' },
-    gallery: { n: 'Photos', menu: 'Photos' }, reviews: { n: 'Reviews', menu: 'Reviews' }, contact: { n: 'Contact and booking', menu: 'Contact' },
+reviews: { n: 'Reviews', menu: 'Reviews' }, contact: { n: 'Contact and booking', menu: 'Contact' },
     faq: { n: 'FAQ', menu: 'FAQ', custom: 1 }, pricing: { n: 'Pricing', menu: 'Pricing', custom: 1 }, footer: { n: 'Footer' }
   };
-  var CORE = ['hero', 'services', 'about', 'gallery', 'reviews', 'contact'];
+  var CORE = ['hero', 'services', 'about', 'reviews', 'contact'];
   var STYLES = [{ k: 'clean', n: 'Clean' }, { k: 'bold', n: 'Bold' }, { k: 'split', n: 'Split' }, { k: 'minimal', n: 'Minimal' }];
   var LOGOS = [{ k: 'circle', n: 'Circle' }, { k: 'square', n: 'Square' }, { k: 'ring', n: 'Ring' }, { k: 'upload', n: 'My logo' }];
-  var DEF_TITLES = { services: 'What we offer', about: 'About us', gallery: 'Our work', reviews: 'What customers say', contact: 'Get in touch', faq: 'Questions', pricing: 'Pricing' };
+  var DEF_TITLES = { services: 'What we offer', about: 'About us', reviews: 'What customers say', contact: 'Get in touch', faq: 'Questions', pricing: 'Pricing' };
   var DEF_ABOUT = 'Tell your story here: who you are, what you do and why customers choose you. We help you write the final version after you order.';
   var DEF_FAQ = [
     { q: 'How do I book?', a: 'Tap the button on this page or send us a message.' },
@@ -211,11 +211,6 @@
     function buildAbout() {
       var s = mk('div', 'sb-pad'); s.appendChild(h2('about')); s.appendChild(editable(mk('p', 'sb-ab'), 'about', 'About text', 'Tell your story')); return s;
     }
-    function buildGallery() {
-      var s = mk('div', 'sb-pad'); s.appendChild(h2('gallery')); var g = mk('div', 'sb-gal');
-      for (var i = 0; i < 6; i++) g.appendChild(mk('div', 'sb-tile', 'Your photo'));
-      s.appendChild(g); s.appendChild(mk('p', 'sb-cap', 'Send us your photos after you order and we place them here.')); return s;
-    }
     function buildReviews() {
       var s = mk('div', 'sb-pad'); s.appendChild(h2('reviews')); var r = mk('div', 'sb-rev');
       r.appendChild(mk('b', null, 'Your real reviews go here')); r.appendChild(mk('span', null, 'We never write fake reviews. Add real ones as your customers send them.')); s.appendChild(r); return s;
@@ -240,7 +235,7 @@
     function buildFooter() {
       var f = mk('div', 'sb-foot'); f.appendChild(mk('span', null, '© ' + new Date().getFullYear() + ' ')); f.appendChild(bound(mk('span'), 'biz')); f.appendChild(mk('span', 'sb-fa', ' · ' + api.siteAddr())); return f;
     }
-    var BUILD = { nav: buildNav, hero: buildHero, services: buildServices, about: buildAbout, gallery: buildGallery, reviews: buildReviews, contact: buildContact, faq: buildFaq, pricing: buildPricing, footer: buildFooter };
+    var BUILD = { nav: buildNav, hero: buildHero, services: buildServices, about: buildAbout, reviews: buildReviews, contact: buildContact, faq: buildFaq, pricing: buildPricing, footer: buildFooter };
 
     // ----- frame -----
     function sig() {
