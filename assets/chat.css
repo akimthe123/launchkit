@@ -1,38 +1,41 @@
 /* LaunchKit chat bubble. Loaded by assets/chat.js. */
-.lkc-btn{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:60;width:54px;height:54px;border-radius:50%;border:0;padding:0;cursor:pointer;background:linear-gradient(180deg,#8A7CFF,#6D5DF5);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 28px -8px rgba(109,93,245,.75),0 0 0 1px rgba(255,255,255,.14) inset;transition:opacity .25s ease,transform .15s ease;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.lkc-btn{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:60;width:54px;height:54px;border-radius:50%;border:0;padding:0;cursor:pointer;background:#2563EB;color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px -8px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.14) inset;transition:opacity .25s ease,transform .15s ease,background .15s ease;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.lkc-btn:hover{background:#1D4ED8}
 .lkc-btn:active{transform:scale(.94)}
 .lkc-btn svg{width:26px;height:26px}
 .lkc-btn.lkc-dim{opacity:.45}
 .lkc-btn.lkc-hide{display:none}
 .lkc-btn.lkc-tuck{transform:translateX(36px);opacity:.92}
 .lkc-btn.lkc-tuck:active{transform:translateX(36px) scale(.94)}
-.lkc-badge{position:absolute;top:-2px;right:-2px;width:14px;height:14px;border-radius:50%;background:#FF5FA2;border:2px solid #0A0B14}
+.lkc-badge{position:absolute;top:-2px;right:-2px;width:14px;height:14px;border-radius:50%;background:#fff;border:2px solid #0A0B14}
 .lkc-panel{position:fixed;z-index:61;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));width:360px;max-width:calc(100vw - 16px);height:520px;max-height:calc(100vh - 32px);display:none;flex-direction:column;background:#12142A;color:#F5F6FA;border:1px solid rgba(255,255,255,.14);border-radius:20px;box-shadow:0 30px 70px -20px rgba(0,0,0,.7);overflow:hidden;font:15px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif}
 .lkc-panel.lkc-open{display:flex}
-.lkc-head{display:flex;align-items:center;gap:10px;padding:12px 14px;background:rgba(124,108,255,.16);border-bottom:1px solid rgba(255,255,255,.1)}
+.lkc-head{display:flex;align-items:center;gap:10px;padding:12px 14px;background:rgba(37,99,235,.20);border-bottom:1px solid rgba(255,255,255,.1)}
 .lkc-head b{display:block;font-size:15px}
 .lkc-head span{display:block;font-size:12px;color:#A8ACC0}
 .lkc-head .lkc-grow{flex:1;min-width:0}
 .lkc-x{width:44px;height:44px;margin:-6px -8px -6px 0;border:0;background:transparent;color:#F5F6FA;font-size:26px;line-height:1;cursor:pointer;border-radius:12px}
 .lkc-msgs{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:14px;display:flex;flex-direction:column;gap:10px}
 .lkc-m{max-width:86%;padding:9px 12px;border-radius:16px;white-space:pre-wrap;word-wrap:break-word;overflow-wrap:anywhere}
-.lkc-m a{color:#B9B1FF}
+.lkc-m a{color:#93C5FD}
 .lkc-m.lkc-bot{align-self:flex-start;background:rgba(255,255,255,.07);border-bottom-left-radius:6px}
-.lkc-m.lkc-me{align-self:flex-end;background:linear-gradient(180deg,#8A7CFF,#6D5DF5);color:#fff;border-bottom-right-radius:6px}
+.lkc-m.lkc-me{align-self:flex-end;background:#2563EB;color:#fff;border-bottom-right-radius:6px}
 .lkc-m.lkc-me a{color:#fff}
 .lkc-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:2px}
-.lkc-chip{min-height:38px;padding:8px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.05);color:#F5F6FA;font:inherit;font-size:14px;cursor:pointer}
+.lkc-chip{min-height:38px;padding:8px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.28);background:transparent;color:#F5F6FA;font:inherit;font-size:14px;cursor:pointer;transition:background .15s ease,border-color .15s ease}
+.lkc-chip:hover{background:rgba(255,255,255,.07);border-color:#93C5FD}
 .lkc-typing{align-self:flex-start;display:flex;gap:4px;padding:12px 14px;background:rgba(255,255,255,.07);border-radius:16px;border-bottom-left-radius:6px}
 .lkc-typing i{width:7px;height:7px;border-radius:50%;background:#A8ACC0;animation:lkcb 1.1s infinite ease-in-out}
 .lkc-typing i:nth-child(2){animation-delay:.15s}.lkc-typing i:nth-child(3){animation-delay:.3s}
 @keyframes lkcb{0%,60%,100%{transform:translateY(0);opacity:.5}30%{transform:translateY(-4px);opacity:1}}
 .lkc-form{display:flex;gap:8px;padding:10px 12px 6px;border-top:1px solid rgba(255,255,255,.1)}
 .lkc-in{flex:1;min-width:0;min-height:44px;padding:10px 12px;border-radius:14px;border:1px solid rgba(255,255,255,.18);background:#0A0B14;color:#F5F6FA;font:inherit;font-size:16px}
-.lkc-in:focus{outline:2px solid #B9B1FF;outline-offset:1px}
-.lkc-send{min-width:64px;min-height:44px;border:0;border-radius:14px;background:linear-gradient(90deg,#FFB13B,#FF5FA2 55%,#8A6CFF);color:#120A1F;font-weight:800;font-size:15px;cursor:pointer}
-.lkc-send[disabled]{opacity:.55}
-.lkc-note{padding:2px 14px 12px;font-size:11.5px;line-height:1.35;color:#8A8EA8}
-.lkc-note a{color:#B9B1FF}
+.lkc-in:focus{outline:2px solid #93C5FD;outline-offset:1px}
+.lkc-send{min-width:64px;min-height:44px;border:0;border-radius:14px;background:#2563EB;color:#fff;font-weight:700;font-size:15px;cursor:pointer;transition:background .15s ease}
+.lkc-send:hover{background:#1D4ED8}
+.lkc-send[disabled]{opacity:.55;cursor:not-allowed}.lkc-send[disabled]:hover{background:#2563EB}
+.lkc-note{padding:2px 14px 12px;font-size:11.5px;line-height:1.35;color:#9A9EB8}
+.lkc-note a{color:#93C5FD}
 body.lkc-pad footer{padding-bottom:84px}
 @media (max-width:560px){
   .lkc-panel{left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));width:auto;max-width:none;height:min(580px,calc(100vh - 24px));height:min(580px,calc(100dvh - 24px));max-height:none;border-radius:18px}
