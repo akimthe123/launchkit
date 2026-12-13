@@ -278,7 +278,7 @@
     if (!$('agree').checked || !$('age-ok').checked) { m.className = 'msg err'; m.textContent = 'Please tick both boxes: agree to the refund policy and terms, and confirm you’re 18 or older or a parent/guardian buying for your teen.'; syncPay(); return; }
     var pays = S.payments(o), p = pays[0], url = S.checkoutUrl(o, p, '');
     if (LK.checkoutSoon || !url) { m.className = 'msg soon'; m.textContent = 'Checkout isn’t open right now. Email ' + (LK.supportEmail || 'us') + ' and we’ll help.'; return; }
-    o.pending = p.id; o.payStarted = Date.now(); persist();
+    o.pending = p.id; o.payStarted = Date.now(); o.agreed = o.payStarted; persist();
     m.className = 'msg ok'; m.textContent = 'Saved. Opening secure Stripe checkout…';
     window.location.href = url;
   });
