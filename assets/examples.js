@@ -10,7 +10,7 @@
       bio: 'Regular, deep and move-out cleaning for homes in Gresham, OR. Message us to book.' }
   ];
   function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
-  function mark(x, size) { var m = el('span', 'ex-mark', x.mark); m.style.cssText = 'width:' + size + 'px;height:' + size + 'px;font-size:' + Math.round(size * 0.38) + 'px;background:' + x.ac; m.setAttribute('aria-hidden', 'true'); return m; }
+  function mark(x, size) { var m = el('span', 'ex-mark', x.mark); m.style.cssText = 'width:' + size + 'px;height:' + size + 'px;font-size:' + Math.max(12, Math.round(size * 0.38)) + 'px;background:' + x.ac; m.setAttribute('aria-hidden', 'true'); return m; }
   function card(x) {
     var c = el('article', 'ex');
     var top = el('div', 'ex-top'); top.appendChild(el('h3', '', x.kind)); top.appendChild(el('span', 'ex-badge', 'Example')); c.appendChild(top);
