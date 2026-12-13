@@ -192,3 +192,37 @@ input[type=color]{width:56px;height:44px;padding:2px;border-radius:10px;border:1
 .tpl:hover,.sw:hover,.font-btn:hover,.pv-tab:hover{border-color:var(--acc2)}
 footer a:focus-visible{outline-offset:3px}
 .why{padding-top:28px}
+
+.hero h1{font-size:clamp(32px,7.2vw,54px)}
+.hero-price{margin:-8px 0 18px;color:var(--ink2);font-size:14px}
+/* Example kits (made-up businesses) */
+.ex-note{font-size:14px;color:var(--ink2);margin:0 0 16px;padding:10px 14px;border:1px dashed var(--line2);border-radius:12px;max-width:760px}
+.ex-grid{display:grid;gap:16px}
+.ex{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:14px}
+.ex-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ex-top h3{margin:0;font-size:17px}
+.ex-badge{font-size:11px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:var(--ink2);border:1px solid var(--line2);border-radius:999px;padding:3px 9px;white-space:nowrap}
+.ex-site{border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,.12);display:flex;flex-direction:column;gap:12px;padding:12px}
+.ex-nav{display:flex;align-items:center;gap:8px;font-weight:700;font-size:13px}
+.ex-mark{display:inline-flex;align-items:center;justify-content:center;border-radius:50%;flex:none;font-weight:800;color:#fff;line-height:1}
+.ex-hero{padding:10px 2px 2px}
+.ex-hero h4{margin:0 0 4px;font-size:21px;line-height:1.1}
+.ex-hero p{margin:0 0 10px;font-size:13px;opacity:.8}
+.ex-btn{display:inline-block;padding:8px 14px;border-radius:10px;font-weight:700;font-size:13px;color:#fff}
+.ex-sv{display:grid;gap:6px}
+.ex-sv div{border:1px solid;border-radius:10px;padding:7px 10px;font-size:13px;font-weight:600}
+.ex-foot{font-size:11px;opacity:.65;text-align:center}
+.ex-h{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--ink3);margin:0 0 6px}
+.ex-brand{display:flex;align-items:center;gap:12px}
+.ex-chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.ex-chip{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--ink2)}
+.ex-chip i{width:16px;height:16px;border-radius:5px;box-shadow:0 0 0 1px rgba(255,255,255,.35);display:inline-block}
+.ex-soc{background:#fff;color:#111;border-radius:14px;padding:12px}
+.ex-soc .row{display:flex;align-items:center;gap:10px}
+.ex-soc b{font-size:14px}
+.ex-soc p{margin:8px 0 0;font-size:13px;color:#333}
+.ex-soc small{color:#555;font-size:12px}
+.pay-note{margin-top:16px}
+.pay-note h3{margin:0 0 6px}
+.op-line{margin-top:6px}
+@media (min-width:900px){.ex-grid{grid-template-columns:repeat(3,1fr)}}
