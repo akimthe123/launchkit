@@ -85,6 +85,7 @@
     return r;
   }
   if (o.adExtra) rows.push(['Extra ad platform', o.platform]);
+  if (S.extrasOf(o).indexOf('aiChat') > -1) rows.push(['AI chat for your site', 'Yes (+' + S.money(S.EXTRAS.aiChat.price) + ')']);
   rows.push(['Order code', 'LK-' + o.ref]);
   var wrows = siteRows(0);
   var tb = $('ty-list'); tb.innerHTML = '';
