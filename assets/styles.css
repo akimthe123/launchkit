@@ -250,3 +250,4 @@ details{padding:4px 0}
 /* Reserve space for JS-built kit cards so the footer does not jump (layout shift) */
 #kits:empty{min-height:1080px}
 @media (min-width:720px){#kits:empty{min-height:440px}}
+main .small a:not(.btn):not(.btn2){padding:15px 3px}
