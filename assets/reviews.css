@@ -1,0 +1,36 @@
+/* Reviews page */
+.topnav{display:flex;align-items:center;gap:14px}
+.topnav a:not(.btn):not(.btn2){color:var(--ink2);text-decoration:none;font-weight:600;font-size:15px;padding:8px 2px}
+.topnav a:not(.btn):not(.btn2):hover,.topnav a[aria-current=page]{color:var(--ink)}
+.rv{padding-top:22px}
+.rv h1{font-size:clamp(34px,8vw,52px);margin:10px 0 8px}
+.rv section{padding-top:26px}
+.rv-empty{text-align:center;padding:30px 20px;border-color:rgba(147,197,253,.4);background:rgba(37,99,235,.10)}
+.rv-empty h2{margin:0 0 8px;font-size:clamp(22px,5.5vw,30px)}
+.rv-empty p{color:var(--ink2)}
+.rv-grid{display:grid;gap:12px}
+@media(min-width:760px){.rv-grid{grid-template-columns:repeat(3,1fr)}}
+.rv-card{display:flex;flex-direction:column;gap:10px;border-style:dashed;border-color:var(--line2)}
+.rv-tag{align-self:flex-start;font-size:12px;font-weight:800;letter-spacing:.02em;color:#FFE7A3;background:#3a2f0b;border:1px solid rgba(255,212,121,.35);border-radius:999px;padding:4px 10px}
+.rv-stars{font-size:20px;letter-spacing:2px;color:#FBBF24;line-height:1}
+.rv-stars .off{color:rgba(255,255,255,.22)}
+.rv-text{margin:0;color:var(--ink)}
+.rv-who{margin:auto 0 0;font-size:14px;color:var(--ink2);font-weight:600}
+.rv-disc{display:block;margin-top:4px;font-size:12px;font-weight:600;color:var(--ink3)}
+.rv-rules{margin-bottom:14px}
+.rv-rules h3{margin:0 0 8px}
+.rv-rules ul{margin:0}
+.rv-form{display:grid;gap:14px}
+.rv-form textarea{width:100%;padding:14px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.07);color:var(--ink);font-size:16px;font-family:inherit;resize:vertical}
+.rv-form .req{color:var(--ink3);font-size:12px}
+.rv-form p{margin:0}
+.rv-rate{border:0;padding:0;margin:0;min-width:0}
+.rv-rate legend{font-size:14px;color:var(--ink2);padding:0;margin-bottom:6px}
+.rv-starbox{display:inline-flex;flex-direction:row-reverse;gap:2px}
+.rv-starbox input{position:absolute;width:1px;height:1px;opacity:0;margin:0}
+.rv-starbox label{display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;font-size:34px;line-height:1;color:rgba(255,255,255,.24);cursor:pointer;border-radius:10px}
+.rv-starbox label:hover,.rv-starbox label:hover ~ label,.rv-starbox input:checked ~ label{color:#FBBF24}
+.rv-starbox input:focus-visible + label{outline:2px solid var(--acc2);outline-offset:1px}
+.rv-rate .small{margin-top:4px}
+.rv-link{margin:14px 0 0;font-size:14px;color:var(--ink2)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
