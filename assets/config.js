@@ -32,7 +32,7 @@ window.LK = {
   web3formsKey: "",
 
   // Chat bubble AI backend (Cloudflare Worker URL). Leave empty to use the built-in FAQ answers only.
-  chatEndpoint: "",
+  chatEndpoint: "https://launchkit-chat.launchkit-chat.workers.dev",
 
   supportEmail: "jdfd79kv@mail.grokbot.com"
 };
