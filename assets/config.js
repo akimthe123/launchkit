@@ -15,7 +15,8 @@ window.LK = {
     printBundle: "https://buy.stripe.com/3cI8wP5RYds52Gv6dOeZ205", // $69
     printIntl:   "https://buy.stripe.com/bJedR9cgm3Rv5SH8lWeZ206", // $89
     adStarter:   "https://buy.stripe.com/9B6aEXeou5ZD80PdGgeZ207", // $39
-    adExtra:     "https://buy.stripe.com/3cI9ATcgm0FjfthcCceZ208"  // $15 per extra platform
+    adExtra:     "https://buy.stripe.com/3cI9ATcgm0FjfthcCceZ208", // $15 per extra platform
+    aiChat:      "https://buy.stripe.com/eVqbJ194a2Nra8X9q0eZ20d"  // $3 AI chat for your site
   },
 
   // Optional one-checkout bundles (Payment Links that cover several items).
