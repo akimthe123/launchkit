@@ -65,15 +65,43 @@
   var rows = [['Kit', K.name], ['Business name', o.biz], ['Type', o.type], ['City or area', o.city], ['Tagline', o.tag], ['Handle', o.handle ? '@' + o.handle : ''], ['Colors', pal], ['Font', fnt]];
   var cards = K.cards || S.extrasOf(o).some(function (k) { return S.EXTRAS[k].cards; });
   if (cards) rows.push(['Card layout', C ? C.TEMPLATES[(o.t || 1) - 1] : ''], ['Name on card', o.name], ['Title', o.title], ['Phone', o.phone], ['Email on card', o.email]);
+  if (!cards) { if (o.phone) rows.push(['Phone', o.phone]); if (o.email) rows.push(['Email', o.email]); }
+  var D = window.LKSite ? window.LKSite.describe(o, { sv: [], cta: '' }) : null;
+  // Website layout rows. level 0 = full, 1 = shorter, 2 = shortest (keeps the email compact).
+  function siteRows(level) {
+    if (!D) return [];
+    var r = [['Website style', D.style], ['Section order', D.order.join(', ')]];
+    if (D.hidden.length) r.push(['Hidden sections', D.hidden.join(', ')]);
+    r.push(['Services', D.services.length ? D.services.join('; ') : 'Use the suggestions for my business type']);
+    if (D.about) r.push(['About text', level === 0 ? D.about : level === 1 ? D.about.slice(0, 120) + (D.about.length > 120 ? '...' : '') : '(in the builder)']);
+    if (D.cta) r.push(['Button text', D.cta]);
+    if (level < 2 && D.titles.length) r.push(['Section titles I changed', D.titles.join('; ')]);
+    if (D.faq.length) r.push(['FAQ', level === 0 ? D.faq.map(function (f) { return f.q + ' - ' + f.a; }).join(' | ') : D.faq.length + ' questions (see the builder)']);
+    if (D.pricing) {
+      var pr = D.prices.map(function (p, i) { return p ? ((D.services[i] || 'Item ' + (i + 1)) + ': ' + p) : ''; }).filter(Boolean);
+      r.push(['Pricing section', pr.length ? (level < 2 ? pr.join('; ') : pr.length + ' prices set') : 'Ask for a quote']);
+    }
+    r.push(['Logo', D.logo]);
+    return r;
+  }
   if (o.adExtra) rows.push(['Extra ad platform', o.platform]);
   rows.push(['Order code', 'LK-' + o.ref]);
+  var wrows = siteRows(0);
   var tb = $('ty-list'); tb.innerHTML = '';
-  rows.forEach(function (r) { if (!r[1]) return; tb.insertAdjacentHTML('beforeend', '<tr><th>' + esc(r[0]) + '</th><td>' + esc(r[1]) + '</td></tr>'); });
-  var L = ['Hi LaunchKit, here are the details from my kit builder.', ''];
-  rows.forEach(function (r) { if (r[1]) L.push(r[0] + ': ' + r[1]); });
-  L.push('', 'Paid: ' + pays.filter(function (p) { return p.keys.every(function (k) { return o.paid[k]; }); }).map(function (p) { return p.name + ' (ref ' + o.paid[p.keys[0]].slice(-10) + ')'; }).join('; '));
-  L.push('', 'My logo or photos are attached (or I don’t have any yet).');
-  $('ty-mail').href = 'mailto:' + (LK.supportEmail || '') + '?subject=' + encodeURIComponent('My LaunchKit order LK-' + o.ref) + '&body=' + encodeURIComponent(L.join('\n'));
+  rows.concat(wrows).forEach(function (r) { if (!r[1]) return; tb.insertAdjacentHTML('beforeend', '<tr><th>' + esc(r[0]) + '</th><td>' + esc(r[1]) + '</td></tr>'); });
+  var paidLine = 'Paid: ' + pays.filter(function (p) { return p.keys.every(function (k) { return o.paid[k]; }); }).map(function (p) { return p.name + ' (ref ' + o.paid[p.keys[0]].slice(-10) + ')'; }).join('; ');
+  function mailBody(level) {
+    var L = ['Hi LaunchKit, here are the details from my kit builder.', ''];
+    rows.forEach(function (r) { if (r[1]) L.push(r[0] + ': ' + r[1]); });
+    var w = siteRows(level);
+    if (w.length) { L.push('', 'MY WEBSITE LAYOUT'); w.forEach(function (r) { if (r[1]) L.push(r[0] + ': ' + r[1]); }); }
+    L.push('', paidLine, '', 'My logo or photos are attached (or I don’t have any yet).');
+    return L.join('\n');
+  }
+  var body = mailBody(0), lv = 0;
+  while (body.length > 1800 && lv < 2) { lv++; body = mailBody(lv); }
+  if (body.length > 1800) body = body.slice(0, 1760).replace(/\n[^\n]*$/, '') + '\n(Trimmed. Full layout is saved in my builder.)\n' + paidLine;
+  $('ty-mail').href = 'mailto:' + (LK.supportEmail || '') + '?subject=' + encodeURIComponent('My LaunchKit order LK-' + o.ref) + '&body=' + encodeURIComponent(body);
   if (cards && C) {
     $('ty-cards').hidden = false;
     var d = C.normalize({ t: o.t, p: o.p, bg: o.bg, ac: o.ac, f: o.f, biz: o.biz, name: o.name, title: o.title, phone: o.phone, email: o.email, web: o.handle ? '@' + o.handle : '', tag: o.tag });
