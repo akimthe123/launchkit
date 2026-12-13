@@ -18,7 +18,7 @@
     { k: 'creative', n: 'Creative (photo, art, design)', tag: 'Creative work in your style', cta: 'See my work', sv: ['Photo shoots', 'Custom art', 'Design'] },
     { k: 'shop', n: 'Online shop or resale', tag: 'Cool finds, fair prices', cta: 'Shop now', sv: ['New drops', 'Best sellers', 'Gift picks'] },
     { k: 'tech', n: 'Tech help', tag: 'Tech help without the headache', cta: 'Get help', sv: ['Phone setup', 'PC repair', 'Wi-Fi fixes'] },
-    { k: 'events', n: 'Events and DJ', tag: 'Make your event one to remember', cta: 'Check dates', sv: ['Parties', 'Weddings', 'School events'] },
+    { k: 'events', n: 'Events and DJ', tag: 'Make your event one to remember', cta: 'Check dates', sv: ['Parties', 'Weddings', 'Community events'] },
     { k: 'other', n: 'Something else', tag: 'Here to help', cta: 'Get in touch', sv: ['Service one', 'Service two', 'Service three'] }
   ];
   function typeOf(o) { for (var i = 0; i < TYPES.length; i++) if (TYPES[i].k === o.type) return TYPES[i]; return TYPES[0]; }
