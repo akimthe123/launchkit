@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>What you get and why LaunchKit</title>
+<title>Why LaunchKit · what you get</title>
 <meta name="theme-color" content="#0A0B14">
 <meta name="description" content="See exactly what is in each LaunchKit and why to buy: everything in one place, a preview before you pay, you own your domain and accounts, a clear refund policy and fast support.">
 <meta property="og:type" content="website">
@@ -16,7 +16,7 @@
 <link rel="stylesheet" href="assets/reviews.css">
 </head>
 <body>
-<header class="top"><div class="wrap"><a class="logo" href="index.html">Launch<span>Kit</span></a><nav class="topnav" aria-label="Page"><a href="reviews.html">Reviews</a><a class="btn" href="build.html" style="min-height:40px;padding:8px 16px">Build your kit</a></nav></div></header>
+<header class="top"><div class="wrap"><a class="logo" href="index.html">Launch<span>Kit</span></a><nav class="topnav" aria-label="Page"><a href="reviews.html">Reviews</a><a class="btn" href="build.html">Build your kit</a></nav></div></header>
 <main class="wrap why" id="top">
 <span class="pill"><i></i>For anyone starting a business</span>
 <h1>What you get and <em>why LaunchKit</em></h1>
@@ -29,7 +29,7 @@
   <div class="plans p3" id="why-kits"></div>
   <noscript><p class="small">Turn on JavaScript to see the kit details here, or see them on the <a href="index.html#pricing">home page pricing</a>.</p></noscript>
   <div class="card pay-note"><h3>How payment works</h3><p>Most orders are a single payment through Stripe. Some kit-plus-extra mixes are paid in 2 or more steps: the kit first, then the extras on the next screen. The review step in the kit builder lists every payment and its amount before you pay.</p></div>
-  <p class="small" style="margin-top:14px">Need only certain pieces? <a data-support href="mailto:jdfd79kv@mail.grokbot.com">Email us</a> for a Custom quote (from $49), with the price shown before you pay.</p>
+  <p class="small mt14">Need only certain pieces? <a data-support href="mailto:jdfd79kv@mail.grokbot.com">Email us</a> for a Custom quote (from $49), with the price shown before you pay.</p>
 </section>
 
 <section id="examples" aria-labelledby="ex-h">
@@ -43,7 +43,7 @@
   <h2 id="extras-h">Extras, only with a kit</h2>
   <p class="sub">You add these inside the kit builder after you pick a kit. They are not sold on their own: if an extra is ever bought without a kit, we refund it in full. Printed items always get a proof you approve first.</p>
   <div class="addons" id="why-extras"></div>
-  <p class="small" id="why-extras-note" style="margin-top:12px"></p>
+  <p class="small mt12" id="why-extras-note"></p>
 </section>
 
 <section id="why" aria-labelledby="why-h">
@@ -66,62 +66,23 @@
 </section>
 
 <div class="card why-cta">
-  <h2 style="margin:0 0 6px">Ready to see yours?</h2>
+  <h2 class="h2-tight">Ready to see yours?</h2>
   <p>Pick a kit, add your business name and colors, and preview it before you pay.</p>
   <div class="cta"><a class="btn block" href="build.html">Build your kit →</a><a class="btn2 block" href="index.html#pricing">Compare kits</a></div>
 </div>
-<p class="small" style="margin-top:14px">Buyers must be 18 or older, or a parent or guardian buying for a teen. See <a href="terms.html#age">Age and parents</a> in the terms.</p>
+<p class="small mt14">Buyers must be 18 or older, or a parent or guardian buying for a teen. See <a href="terms.html#age">Age and parents</a> in the terms.</p>
 </main>
 <footer><div class="wrap">
 <nav aria-label="Footer"><a href="index.html">Home</a><a href="index.html#pricing">Pricing</a><a href="why.html">Why LaunchKit</a><a href="reviews.html">Reviews</a><a href="refund.html">Refund policy</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><a data-support href="mailto:jdfd79kv@mail.grokbot.com">Support</a></nav>
 <div>Questions? Email <a data-support href="mailto:jdfd79kv@mail.grokbot.com">jdfd79kv@mail.grokbot.com</a></div>
-<div class="small" style="margin-top:6px">LaunchKit is operated by Akim Indyushkin, a sole proprietor based in Oregon, USA.</div>
-<div class="small" style="margin-top:8px">© <span data-year></span> LaunchKit. Easy to start; results depend on your effort.</div>
+<div class="small op-line">LaunchKit is operated by Akim Indyushkin, a sole proprietor based in Oregon, USA.</div>
+<div class="small copyline">© <span data-year></span> LaunchKit. Easy to start; results depend on your effort.</div>
 </div></footer>
-<script src="assets/config.js"></script>
-<script src="assets/site.js"></script>
-<script src="assets/catalog.js"></script>
-<script src="assets/examples.js"></script>
-<script>
-(function () {
-  var S = window.LKShop;
-  if (!S) return;
-  function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
-  var wp = document.getElementById('why-prices');
-  if (wp) wp.textContent = ['starter', 'launch', 'plus'].map(function (k) { return S.KITS[k].name + ' ' + S.money(S.KITS[k].price); }).join(', ');
-  var kitBox = document.getElementById('why-kits');
-  ['starter', 'launch', 'plus'].forEach(function (key) {
-    var K = S.KITS[key]; if (!K) return;
-    var a = el('article', 'plan' + (K.badge ? ' pop' : ''));
-    if (K.badge) a.appendChild(el('span', 'tag', K.badge));
-    a.appendChild(el('h3', '', K.name));
-    a.appendChild(el('p', 'for', K.tagline));
-    var pr = el('div', 'price'); pr.appendChild(el('b', '', S.money(K.price)));
-    if (K.was) pr.appendChild(el('s', '', S.money(K.was)));
-    pr.appendChild(el('span', '', 'one time')); a.appendChild(pr);
-    if (K.was) a.appendChild(el('p', 'note', 'Founding price for early customers. Regular price ' + S.money(K.was) + '.'));
-    else if (K.usOnly) a.appendChild(el('p', 'note', 'Printed cards ship to US addresses only'));
-    else a.appendChild(el('p', 'note', 'On a free web address'));
-    var ul = el('ul', 'check'); K.items.forEach(function (t) { ul.appendChild(el('li', '', t)); }); a.appendChild(ul);
-    a.appendChild(el('p', 'kit-pages', 'Website pages: ' + K.pages.join(', ') + '. Business emails: ' + K.emails + (K.domain ? '. Domain: year 1 included.' : '. No domain included.')));
-    var b = el('a', 'btn block', 'Customize ' + K.name + ' · ' + S.money(K.price)); b.href = 'build.html?kit=' + key; a.appendChild(b);
-    kitBox.appendChild(a);
-  });
-  var exBox = document.getElementById('why-extras');
-  ['printCards', 'printBundle', 'printIntl', 'adStarter', 'adExtra', 'aiChat'].forEach(function (key) {
-    var E = S.EXTRAS[key]; if (!E) return;
-    var r = el('div', 'xr'), d = el('div');
-    d.appendChild(el('b', '', E.name));
-    var desc = E.desc + (E.needs ? ' Only with Ad Starter.' : '');
-    if (key === 'adExtra') desc += ' Choose one of: ' + S.PLATFORMS.join(', ') + '.';
-    d.appendChild(el('span', '', desc));
-    r.appendChild(d); r.appendChild(el('span', 'p', '+' + S.money(E.price)));
-    exBox.appendChild(r);
-  });
-  var P = S.KITS.plus;
-  document.getElementById('why-extras-note').textContent = (P && P.items.some(function (t) { return /100 printed business cards/.test(t); }) ? 'Plus already includes 100 printed business cards (US only). ' : '') + 'Ad spend is never paid to us: you run ads in your own account and pay the ad platform directly.';
-})();
-</script>
+<script src="assets/config.js" defer></script>
+<script src="assets/site.js" defer></script>
+<script src="assets/catalog.js" defer></script>
+<script src="assets/examples.js" defer></script>
+<script src="assets/why.js" defer></script>
 <script src="assets/chat.js" defer></script>
 </body>
 </html>
