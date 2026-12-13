@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Build your kit · LaunchKit</title>
+<meta name="theme-color" content="#0A0B14">
+<meta name="description" content="Pick a LaunchKit, make it yours, and preview your website, social bios and cards before you pay.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/styles.css">
+<link rel="stylesheet" href="assets/build.css">
+</head>
+<body class="bk-body">
+<header class="top"><div class="wrap"><a class="logo" href="index.html">Launch<span>Kit</span></a><a class="btn2" href="index.html#pricing" style="min-height:40px;padding:8px 14px">Compare kits</a></div></header>
+<main class="wrap bk" id="bk">
+<span class="pill"><i></i>Build your kit</span>
+<h1>Make it yours, <em>then pay.</em></h1>
+<p class="lead">Pick a kit, type your business name, choose a look, and see a preview of what you get. Nothing is charged until the last step.</p>
+
+<ol class="bk-steps" aria-label="Steps">
+  <li data-s="1">Kit</li><li data-s="2">Customize</li><li data-s="3">Extras</li><li data-s="4">Review &amp; pay</li>
+</ol>
+
+<!-- STEP 1 -->
+<section id="step1" aria-labelledby="s1h">
+  <h2 id="s1h"><b>1</b>Pick your kit</h2>
+  <div class="kits" id="kits" role="radiogroup" aria-labelledby="s1h"></div>
+  <p class="small">Want only certain pieces? <a data-support href="#">Email us</a> for a Custom quote.</p>
+</section>
+
+<!-- STEP 2 -->
+<section id="step2" aria-labelledby="s2h" hidden>
+  <h2 id="s2h"><b>2</b>Make it yours</h2>
+  <div class="fields">
+    <label class="full">Business name <span class="req">(required)</span><input type="text" id="f-biz" maxlength="40" autocomplete="organization" placeholder="e.g. Fir Line Lawn Care"></label>
+    <label>What kind of business?<select id="f-type"></select></label>
+    <label>City or area (optional)<input type="text" id="f-city" maxlength="30" autocomplete="address-level2" placeholder="e.g. Portland, OR"></label>
+    <label class="full">Short tagline<input type="text" id="f-tag" maxlength="70" placeholder="What you do, in a few words"></label>
+    <label class="full">Social handle you want<input type="text" id="f-handle" maxlength="30" autocapitalize="none" autocomplete="off" spellcheck="false" placeholder="@yourbiz"></label>
+  </div>
+  <h3 class="bk-h3">Colors</h3>
+  <div id="sw-grid" class="bk-sw"></div>
+  <div id="custom-row" hidden>
+    <label>Background <input type="color" id="c-bg" value="#ffffff"></label>
+    <label>Accent <input type="color" id="c-ac" value="#7c6cff"></label>
+  </div>
+  <h3 class="bk-h3">Font style</h3>
+  <div id="font-grid" class="bk-fonts"></div>
+
+  <h3 class="bk-h3">Preview of what you get</h3>
+  <p class="small" style="margin-top:-4px">A mock-up to show the style and what’s included. We build the real thing from your answers after you order, and you approve it.</p>
+  <div class="pvtabs" role="tablist" id="pvtabs"></div>
+  <div class="pvpanes" id="pvpanes">
+    <div class="pane" data-pane="site"><div class="mock-phone"><div class="mp-url" id="mp-url"></div><div class="mp-screen" id="mp-site"></div></div><p class="small center" id="site-note"></p></div>
+    <div class="pane" data-pane="brand"><div class="brand-box" id="brand-box"></div></div>
+    <div class="pane" data-pane="social"><div id="social-box"></div></div>
+    <div class="pane" data-pane="posts"><div id="posts-box"></div></div>
+    <div class="pane" data-pane="cards">
+      <div class="mini"><canvas id="bk-front" width="1050" height="600" role="img" aria-label="Front of your card"></canvas><canvas id="bk-back" width="1050" height="600" role="img" aria-label="Back of your card"></canvas></div>
+      <div id="card-tools">
+        <p class="small">Card layout</p>
+        <div id="tpl-grid" class="bk-tpl"></div>
+        <div class="fields" style="margin-top:12px">
+          <label>Name on card<input type="text" id="f-name" maxlength="40" autocomplete="name" placeholder="Your Name"></label>
+          <label>Title (optional)<input type="text" id="f-title" maxlength="40" placeholder="Owner"></label>
+          <label>Phone (optional)<input type="tel" id="f-phone" maxlength="24" autocomplete="tel" inputmode="tel" placeholder="(555) 123-4567"></label>
+          <label>Email (optional)<input type="email" id="f-email" maxlength="60" autocomplete="email" inputmode="email" placeholder="you@example.com"></label>
+        </div>
+        <p class="small">You get a proof to approve before anything prints. Logo? Send it when we email you.</p>
+      </div>
+    </div>
+    <div class="pane" data-pane="ad"><div id="ad-box"></div></div>
+  </div>
+  <div class="incl card" id="incl"></div>
+  <div class="bk-next"><button type="button" class="btn block" id="to3">Next: extras</button><div id="msg2" role="status" aria-live="polite"></div></div>
+</section>
+
+<!-- STEP 3 -->
+<section id="step3" aria-labelledby="s3h" hidden>
+  <h2 id="s3h"><b>3</b>Extras (optional)</h2>
+  <p class="sub">Extras only come with a kit. Skip this step if you don’t need any.</p>
+  <h3 class="bk-h3">Printed cards and flyers</h3>
+  <div id="print-opts" class="opts" role="radiogroup" aria-label="Printing"></div>
+  <h3 class="bk-h3">Ads</h3>
+  <div id="ad-opts" class="opts"></div>
+  <div class="bk-next"><button type="button" class="btn block" id="to4">Next: review</button></div>
+</section>
+
+<!-- STEP 4 -->
+<section id="step4" aria-labelledby="s4h" hidden>
+  <h2 id="s4h"><b>4</b>Review &amp; pay</h2>
+  <div class="card sum" id="sum"></div>
+  <div class="card honest" id="howpay"></div>
+  <label class="check-row agree"><input type="checkbox" id="agree"><span>I’ve read the <a href="refund.html" target="_blank">refund policy</a> and <a href="terms.html" target="_blank">terms</a>. I’m 18 or older, or I’m the parent or guardian paying for this.</span></label>
+  <div class="bk-next">
+    <button type="button" class="btn block" id="pay">Pay</button>
+    <div id="msg4" role="status" aria-live="polite"></div>
+    <p class="small center">Secure checkout by Stripe. Easy to start; results depend on your effort. We don’t promise customers, sales or income.</p>
+  </div>
+</section>
+</main>
+
+<div class="bar" id="bar" hidden><div><b id="bar-total">$0</b><span id="bar-sub">Pick a kit</span></div><button type="button" class="btn" id="bar-btn">Next</button></div>
+
+<footer><div class="wrap">
+<nav aria-label="Footer"><a href="index.html">Home</a><a href="index.html#pricing">Pricing</a><a href="refund.html">Refund policy</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><a data-support href="#">Support</a></nav>
+<div>Questions? Email <a data-support href="#"></a></div>
+<div class="small" style="margin-top:8px">© <span data-year></span> LaunchKit. Easy to start; results depend on your effort.</div>
+</div></footer>
+<script src="assets/config.js"></script>
+<script src="assets/site.js"></script>
+<script src="assets/designer.js"></script>
+<script src="assets/catalog.js"></script>
+<script src="assets/build.js"></script>
+<script src="assets/chat.js" defer></script>
+</body>
+</html>
