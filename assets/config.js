@@ -21,5 +21,8 @@ window.LK = {
   tallyFormId: "",
   web3formsKey: "",
 
+  // Chat bubble AI backend (Cloudflare Worker URL). Leave empty to use the built-in FAQ answers only.
+  chatEndpoint: "",
+
   supportEmail: "jdfd79kv@mail.grokbot.com"
 };
