@@ -24,7 +24,7 @@
   function typeOf(o) { for (var i = 0; i < TYPES.length; i++) if (TYPES[i].k === o.type) return TYPES[i]; return TYPES[0]; }
 
   function fresh(prev) {
-    var o = { v: 1, ref: S.newRef(), kit: '', biz: '', type: 'service', city: '', tag: '', handle: '', p: 1, bg: '#0F1226', ac: '#7C6CFF', f: 1, t: 1, name: '', title: '', phone: '', email: '', print: '', ad: false, adExtra: false, platform: 'TikTok', paid: {}, pending: '', created: Date.now() };
+    var o = { v: 1, ref: S.newRef(), kit: '', biz: '', type: 'service', city: '', tag: '', handle: '', p: 1, bg: '#0F1226', ac: '#7C6CFF', f: 1, t: 1, name: '', title: '', phone: '', email: '', print: '', ad: false, adExtra: false, aiChat: false, platform: 'TikTok', paid: {}, pending: '', created: Date.now() };
     if (prev) ['biz', 'type', 'city', 'tag', 'handle', 'p', 'bg', 'ac', 'f', 't', 'name', 'title', 'phone', 'email', 'about'].forEach(function (k) { if (prev[k] != null) o[k] = prev[k]; });
     if (prev) { try { if (prev.services) o.services = JSON.parse(JSON.stringify(prev.services)); if (prev.layout) o.layout = JSON.parse(JSON.stringify(prev.layout)); } catch (e) { /* ignore */ } }
     return o;
@@ -243,6 +243,14 @@
         s.addEventListener('change', function () { o.platform = s.value; persist(); render(); });
         pl.appendChild(s); ao.appendChild(pl);
       }
+    }
+    var aiBox = $('ai-opts');
+    if (aiBox) {
+      aiBox.innerHTML = '';
+      var AI = S.EXTRAS.aiChat, ai = el('label', 'opt' + (o.aiChat ? ' on' : ''));
+      ai.innerHTML = '<input type="checkbox" id="x-aichat"' + (o.aiChat ? ' checked' : '') + '><span><b>' + esc(AI.name) + '</b><small>' + esc(AI.desc) + '</small></span><em>+' + S.money(AI.price) + '</em>';
+      ai.querySelector('input').addEventListener('change', function (e) { o.aiChat = e.target.checked; persist(); render(); });
+      aiBox.appendChild(ai);
     }
   }
 
