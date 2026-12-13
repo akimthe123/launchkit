@@ -5,7 +5,7 @@
   if (!S || !C) return;
   var $ = function (id) { return document.getElementById(id); };
   function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
-  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&', '<': '<', '>': '>', '"': '"', "'": '&#39;' }[c]; }); }
   function clean(s, n) { return String(s == null ? '' : s).replace(/[\u0000-\u001f\u007f]/g, ' ').replace(/\s+/g, ' ').replace(/^\s+/, '').slice(0, n); }
 
   var TYPES = [
@@ -248,9 +248,9 @@
     var h = '<h3>How paying works</h3>';
     if (pays.length === 1) h += '<p>One secure Stripe checkout for ' + S.money(tot) + '.</p>';
     else {
-      h += '<p>Stripe checkout takes one item at a time, so you pay in ' + pays.length + ' quick steps. Total is still ' + S.money(tot) + ':</p><ol class="payl">' +
+      h += '<p>You’ll pay in ' + pays.length + ' quick steps' + (pays.some(function (p) { return p.keys.length > 1; }) ? ' (some items are bundled into one checkout)' : ', because some extras are checked out separately') + '. Total is still ' + S.money(tot) + ':</p><ol class="payl">' +
         pays.map(function (p, i) { return '<li><b>' + S.money(p.price) + '</b> ' + esc(p.name) + (i === 0 ? ' <span class="small">(now)</span>' : ' <span class="small">(on the next page, right after)</span>') + '</li>'; }).join('') + '</ol>' +
-        '<p class="small">Extras are only offered after your kit payment goes through. If you skip an extra, you’re not charged for it.</p>';
+        '<p class="small">Steps after the first are paid on the next page, with one tap each. Extras are only offered after your kit payment goes through. If you skip an extra, you’re not charged for it.</p>';
     }
     $('howpay').innerHTML = h;
     var first = pays[0];
