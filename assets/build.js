@@ -254,6 +254,7 @@
     }
     $('howpay').innerHTML = h;
     var first = pays[0];
+    syncPay();
     $('pay').textContent = pays.length === 1 ? 'Pay ' + S.money(first.price) + ' securely' : 'Pay for ' + first.name + ' · ' + S.money(first.price);
   }
 
@@ -265,11 +266,16 @@
   $('to3').addEventListener('click', function () { if (!needBiz('msg2')) return; $('msg2').className = ''; $('msg2').textContent = ''; show(3); scrollTo('step3'); });
   $('to4').addEventListener('click', function () { if (!needBiz('msg2')) return; show(4); render(); scrollTo('step4'); });
   document.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('[data-go]'); if (a) { e.preventDefault(); scrollTo('step' + a.getAttribute('data-go')); } });
+  // Pay stays disabled until both the terms box and the age/parent box are ticked.
+  function syncPay() { $('pay').disabled = !($('agree').checked && $('age-ok').checked); }
+  $('agree').addEventListener('change', syncPay);
+  $('age-ok').addEventListener('change', syncPay);
+  syncPay();
   $('pay').addEventListener('click', function () {
     var m = $('msg4');
     if (!kit()) { m.className = 'msg err'; m.textContent = 'Pick a kit first.'; scrollTo('step1'); return; }
     if (!needBiz('msg4')) { m.className = 'msg err'; m.textContent = 'Add your business name first (step 2).'; return; }
-    if (!$('agree').checked) { m.className = 'msg err'; m.textContent = 'Please tick the box to agree to the refund policy and terms.'; return; }
+    if (!$('agree').checked || !$('age-ok').checked) { m.className = 'msg err'; m.textContent = 'Please tick both boxes: agree to the refund policy and terms, and confirm you’re 18 or older or a parent/guardian buying for your teen.'; syncPay(); return; }
     var pays = S.payments(o), p = pays[0], url = S.checkoutUrl(o, p, '');
     if (LK.checkoutSoon || !url) { m.className = 'msg soon'; m.textContent = 'Checkout isn’t open right now. Email ' + (LK.supportEmail || 'us') + ' and we’ll help.'; return; }
     o.pending = p.id; o.payStarted = Date.now(); persist();
