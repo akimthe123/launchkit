@@ -18,7 +18,7 @@
 <p class="lead">Pick a kit, type your business name, choose a look, and see a preview of what you get. Nothing is charged until the last step.</p>
 
 <ol class="bk-steps" aria-label="Steps">
-  <li data-s="1">Kit</li><li data-s="2">Customize</li><li data-s="3">Extras</li><li data-s="4">Review &amp; pay</li>
+  <li data-s="1">Kit</li><li data-s="2">Customize</li><li data-s="3">Extras</li><li data-s="4">Review & pay</li>
 </ol>
 
 <!-- STEP 1 -->
@@ -88,12 +88,14 @@
 
 <!-- STEP 4 -->
 <section id="step4" aria-labelledby="s4h" hidden>
-  <h2 id="s4h"><b>4</b>Review &amp; pay</h2>
+  <h2 id="s4h"><b>4</b>Review & pay</h2>
   <div class="card sum" id="sum"></div>
   <div class="card honest" id="howpay"></div>
-  <label class="check-row agree"><input type="checkbox" id="agree"><span>I’ve read the <a href="refund.html" target="_blank">refund policy</a> and <a href="terms.html" target="_blank">terms</a>. I’m 18 or older, or I’m the parent or guardian paying for this.</span></label>
+  <label class="check-row agree"><input type="checkbox" id="agree"><span>I’ve read the <a href="refund.html" target="_blank">refund policy</a> and <a href="terms.html" target="_blank">terms</a>.</span></label>
+  <label class="check-row agree" style="margin-top:8px"><input type="checkbox" id="age-ok"><span>I’m 18 or older, or I’m a parent/guardian buying for my teen (13+) and agree to the Terms for them.</span></label>
+  <p class="small" style="margin:6px 0 0 28px">LaunchKit isn’t for anyone under 13. For buyers aged 13–17, the kit is set up in the parent or guardian’s name: the domain, business email, Stripe payments and other accounts.</p>
   <div class="bk-next">
-    <button type="button" class="btn block" id="pay">Pay</button>
+    <button type="button" class="btn block" id="pay" disabled>Pay</button>
     <div id="msg4" role="status" aria-live="polite"></div>
     <p class="small center">Secure checkout by Stripe. Easy to start; results depend on your effort. We don’t promise customers, sales or income.</p>
   </div>
