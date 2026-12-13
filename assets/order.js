@@ -3,7 +3,7 @@
   'use strict';
   var S = window.LKShop, C = window.LKCards, LK = window.LK || {};
   var $ = function (id) { return document.getElementById(id); };
-  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&', '<': '<', '>': '>', '"': '"', "'": '&#39;' }[c]; }); }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '\u0026amp;', '<': '\u0026lt;', '>': '\u0026gt;', '"': '\u0026quot;', "'": '\u0026#39;' }[c]; }); }
   var m = location.search.match(/session_id=([A-Za-z0-9_]+)/), sid = m ? m[1] : '';
   var tail = sid ? sid.replace(/[^A-Za-z0-9]/g, '').slice(-14) : '';
   if (tail) $('ref').textContent = 'Order reference: ' + tail.slice(-10) + ' (mention it if you email us).';
