@@ -27,8 +27,16 @@
   <p class="sub">One-time prices, no subscriptions from us. You customize and preview your kit before you pay.</p>
   <div class="plans p3" id="why-kits"></div>
   <noscript><p class="small">Turn on JavaScript to see the kit details here, or see them on the <a href="index.html#pricing">home page pricing</a>.</p></noscript>
-  <p class="small" style="margin-top:14px">Need only certain pieces? <a data-support href="#">Email us</a> for a Custom quote (from $49), with the price shown before you pay.</p>
+  <div class="card pay-note"><h3>How payment works</h3><p>Most orders are a single payment through Stripe. Some kit-plus-extra mixes are paid in 2 or more steps: the kit first, then the extras on the next screen. The review step in the kit builder lists every payment and its amount before you pay.</p></div>
+  <p class="small" style="margin-top:14px">Need only certain pieces? <a data-support href="mailto:jdfd79kv@mail.grokbot.com">Email us</a> for a Custom quote (from $49), with the price shown before you pay.</p>
 </section>
+
+<section id="examples" aria-labelledby="ex-h">
+    <h2 id="ex-h">Example kits</h2>
+    <p class="ex-note">Examples made by LaunchKit to show what a kit looks like. Not real customers.</p>
+    <div class="ex-grid" data-examples></div>
+    <noscript><p class="small">Turn on JavaScript to see the example kits.</p></noscript>
+  </section>
 
 <section id="extras" aria-labelledby="extras-h">
   <h2 id="extras-h">Extras, only with a kit</h2>
@@ -42,10 +50,10 @@
   <div class="why-points">
     <div class="card"><h3><i></i>Everything in one place</h3><p>Your website, domain, business email and social handles and bios are all built from one set of answers, so you are not juggling a designer, a registrar and an email setup on your own.</p></div>
     <div class="card"><h3><i></i>See it before you pay</h3><p>The <a href="build.html">kit builder</a> shows a preview of your website, social bios and cards with your business name and colors. Nothing is charged until the last step. Previews are mock-ups; we build the real thing after you order and you approve it.</p></div>
-    <div class="card"><h3><i></i>You own it</h3><p>Your domain is registered in your name, your email runs on your own free Zoho Mail account, and you create and own your social accounts. After year 1, domain renewals are billed to you by the registrar.</p></div>
+    <div class="card"><h3><i></i>You own it</h3><p>Your domain is registered in your name (or your parent’s or guardian’s name if you’re under 18), and business email is set up on Zoho Mail’s free plan in an account you own, where that plan is available. If a free mailbox plan ever becomes unavailable, we’ll help you move or forward your email, and you keep your domain. You create and own your social accounts. After year 1, domain renewals are billed to you by the registrar.</p></div>
     <div class="card"><h3><i></i>A clear refund policy</h3><p>Full refund before we start building. After that, domains and printed items cannot be refunded once bought or sent to print, and other parts are handled case by case. Read the <a href="refund.html">refund policy</a> before you buy.</p></div>
-    <div class="card"><h3><i></i>Real support</h3><p>Email <a data-support href="#"></a> and we reply within 1 business day. After you pay, we email you a few questions and aim to deliver digital kits within 7 business days after you answer.</p></div>
-    <div class="card"><h3><i></i>Low one-time prices</h3><p>Kits run $49, $79 and $179, once. Hiring a designer, a web builder and someone to set up email separately usually adds up to more, so compare quotes yourself and see.</p></div>
+    <div class="card"><h3><i></i>Real support</h3><p>Email <a data-support href="mailto:jdfd79kv@mail.grokbot.com">jdfd79kv@mail.grokbot.com</a> and we reply within 1 business day. After you pay, we email you a few questions and aim to deliver digital kits within 7 business days after you answer.</p></div>
+    <div class="card"><h3><i></i>Low one-time prices</h3><p>Kits are one-time payments (<span id="why-prices">no subscriptions from us</span>). Hiring a designer, a web builder and someone to set up email separately usually adds up to more, so compare quotes yourself and see.</p></div>
   </div>
 </section>
 
@@ -64,18 +72,22 @@
 <p class="small" style="margin-top:14px">Buyers must be 18 or older, or a parent or guardian buying for a teen. See <a href="terms.html#age">Age and parents</a> in the terms.</p>
 </main>
 <footer><div class="wrap">
-<nav aria-label="Footer"><a href="index.html">Home</a><a href="index.html#pricing">Pricing</a><a href="why.html">Why LaunchKit</a><a href="refund.html">Refund policy</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><a data-support href="#">Support</a></nav>
-<div>Questions? Email <a data-support href="#"></a></div>
+<nav aria-label="Footer"><a href="index.html">Home</a><a href="index.html#pricing">Pricing</a><a href="why.html">Why LaunchKit</a><a href="refund.html">Refund policy</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><a data-support href="mailto:jdfd79kv@mail.grokbot.com">Support</a></nav>
+<div>Questions? Email <a data-support href="mailto:jdfd79kv@mail.grokbot.com">jdfd79kv@mail.grokbot.com</a></div>
+<div class="small" style="margin-top:6px">LaunchKit is operated by Akim Indyushkin, a sole proprietor based in Oregon, USA.</div>
 <div class="small" style="margin-top:8px">© <span data-year></span> LaunchKit. Easy to start; results depend on your effort.</div>
 </div></footer>
 <script src="assets/config.js"></script>
 <script src="assets/site.js"></script>
 <script src="assets/catalog.js"></script>
+<script src="assets/examples.js"></script>
 <script>
 (function () {
   var S = window.LKShop;
   if (!S) return;
   function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+  var wp = document.getElementById('why-prices');
+  if (wp) wp.textContent = ['starter', 'launch', 'plus'].map(function (k) { return S.KITS[k].name + ' ' + S.money(S.KITS[k].price); }).join(', ');
   var kitBox = document.getElementById('why-kits');
   ['starter', 'launch', 'plus'].forEach(function (key) {
     var K = S.KITS[key]; if (!K) return;
