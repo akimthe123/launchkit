@@ -101,7 +101,7 @@
   rows.concat(wrows).forEach(function (r) { if (!r[1]) return; tb.insertAdjacentHTML('beforeend', '<tr><th>' + esc(r[0]) + '</th><td>' + esc(r[1]) + '</td></tr>'); });
   var paidLine = 'Paid: ' + pays.filter(function (p) { return p.keys.every(function (k) { return o.paid[k]; }); }).map(function (p) { return p.name + ' (ref ' + o.paid[p.keys[0]].slice(-10) + ')'; }).join('; ');
   function mailBody(level) {
-    var L = ['Hi LaunchKit, here are the details from my kit builder.', ''];
+    var L = ['Hi FirstShopSign, here are the details from my kit builder.', ''];
     rows.forEach(function (r) { if (r[1]) L.push(r[0] + ': ' + r[1]); });
     var w = siteRows(level);
     if (w.length) { L.push('', 'MY WEBSITE LAYOUT'); w.forEach(function (r) { if (r[1]) L.push(r[0] + ': ' + r[1]); }); }
@@ -111,7 +111,7 @@
   var body = mailBody(0), lv = 0;
   while (body.length > 1800 && lv < 2) { lv++; body = mailBody(lv); }
   if (body.length > 1800) body = body.slice(0, 1760).replace(/\n[^\n]*$/, '') + '\n(Trimmed. Full layout is saved in my builder.)\n' + paidLine;
-  $('ty-mail').href = 'mailto:' + (LK.supportEmail || '') + '?subject=' + encodeURIComponent('My LaunchKit order LK-' + o.ref) + '&body=' + encodeURIComponent(body);
+  $('ty-mail').href = 'mailto:' + (LK.supportEmail || '') + '?subject=' + encodeURIComponent('My FirstShopSign order LK-' + o.ref) + '&body=' + encodeURIComponent(body);
   if (cards && C) {
     $('ty-cards').hidden = false;
     var d = C.normalize({ t: o.t, p: o.p, bg: o.bg, ac: o.ac, f: o.f, biz: o.biz, name: o.name, title: o.title, phone: o.phone, email: o.email, web: o.handle ? '@' + o.handle : '', tag: o.tag });
