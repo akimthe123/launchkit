@@ -5,7 +5,7 @@
   if (!S || !C) return;
   var $ = function (id) { return document.getElementById(id); };
   function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
-  function esc(s) { return String(s == null ? '' : s).replace(/[\u0026<>"']/g, function (c) { return { '\u0026': '\u0026amp;', '<': '\u0026lt;', '>': '\u0026gt;', '"': '\u0026quot;', "'": '\u0026#39;' }[c]; }); }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '\u0026amp;', '<': '\u0026lt;', '>': '\u0026gt;', '"': '\u0026quot;', "'": '\u0026#39;' }[c]; }); }
   function clean(s, n) { return String(s == null ? '' : s).replace(/[\u0000-\u001f\u007f]/g, ' ').replace(/\s+/g, ' ').replace(/^\s+/, '').slice(0, n); }
 
   var TYPES = [
@@ -32,15 +32,15 @@
     return o;
   }
   var saved = S.load();
-  var o = (saved \u0026\u0026 saved.v === 1 \u0026\u0026 !(saved.paid \u0026\u0026 saved.kit \u0026\u0026 saved.paid[saved.kit])) ? saved : fresh(saved);
+  var o = (saved && saved.v === 1 && !(saved.paid && saved.kit && saved.paid[saved.kit])) ? saved : fresh(saved);
   if (!o.paid) o.paid = {};
-  if (saved \u0026\u0026 saved.paid \u0026\u0026 saved.kit \u0026\u0026 saved.paid[saved.kit]) {
+  if (saved && saved.paid && saved.kit && saved.paid[saved.kit]) {
     var left = S.payments(saved).filter(function (p) { return !p.keys.every(function (k) { return saved.paid[k]; }); });
     if (left.length) { var bn = el('div', 'msg soon'); bn.innerHTML = 'You still have unpaid extras from your last order. <a href="thank-you.html">Finish them here</a>, or start a new kit below.'; $('bk').insertBefore(bn, $('bk').children[2]); }
   }
   var qs = new URLSearchParams(location.search);
   if (S.KITS[qs.get('kit')]) o.kit = qs.get('kit');
-  if (S.EXTRAS[qs.get('extra')] \u0026\u0026 S.EXTRAS[qs.get('extra')].group === 'print') o.print = qs.get('extra');
+  if (S.EXTRAS[qs.get('extra')] && S.EXTRAS[qs.get('extra')].group === 'print') o.print = qs.get('extra');
   function persist() { S.save(o); }
 
   // ---------- derived ----------
@@ -49,8 +49,8 @@
   function tagline() { return o.tag.trim() || typeOf(o).tag; }
   function handle() { var h = String(o.handle || '').replace(/[^A-Za-z0-9._]/g, '').slice(0, 30); return h || sl().slice(0, 30); }
   function kit() { return S.KITS[o.kit]; }
-  function siteAddr() { return kit() \u0026\u0026 kit().domain ? sl() + '.com' : sl() + '.pages.dev'; }
-  function hasCards() { return (kit() \u0026\u0026 kit().cards) || S.extrasOf(o).some(function (k) { return S.EXTRAS[k].cards; }); }
+  function siteAddr() { return kit() && kit().domain ? sl() + '.com' : sl() + '.pages.dev'; }
+  function hasCards() { return (kit() && kit().cards) || S.extrasOf(o).some(function (k) { return S.EXTRAS[k].cards; }); }
   function font() { return C.FONTS[(o.f || 1) - 1]; }
   function lum(h) { var r = parseInt(h.substr(1, 2), 16), g = parseInt(h.substr(3, 2), 16), b = parseInt(h.substr(5, 2), 16); return (0.299 * r + 0.587 * g + 0.114 * b) / 255; }
   function ink(bg) { return lum(bg) > 0.6 ? '#14141A' : '#F5F6FA'; }
@@ -69,7 +69,7 @@
       '<span class="kit-pick">Choose ' + esc(K.name) + '</span>';
     b.addEventListener('click', function () {
       var first = !o.kit; o.kit = k;
-      if (k === 'plus' \u0026\u0026 o.print \u0026\u0026 o.print !== 'printBundle') o.print = '';
+      if (k === 'plus' && o.print && o.print !== 'printBundle') o.print = '';
       persist(); render(); show(2); if (first || true) scrollTo('step2');
     });
     kitsBox.appendChild(b);
@@ -78,10 +78,10 @@
   // ---------- live website builder ----------
   var SB = window.LKSite ? window.LKSite.create({
     o: o, persist: persist, typeOf: function () { return typeOf(o); }, bizName: bizName, tagline: tagline, font: font, ink: ink, initials: initials, siteAddr: siteAddr,
-    kitKey: function () { return o.kit; }, defaultEmail: function () { return kit() \u0026\u0026 kit().domain ? 'hello@' + sl() + '.com' : 'Your email'; },
+    kitKey: function () { return o.kit; }, defaultEmail: function () { return kit() && kit().domain ? 'hello@' + sl() + '.com' : 'Your email'; },
     setField: function (k, v) {
-      o[k] = v; if (k === 'biz' \u0026\u0026 !handleTouched) o.handle = '';
-      var id = 'f-' + k, e = $(id); if (e \u0026\u0026 e.value !== v) e.value = v;
+      o[k] = v; if (k === 'biz' && !handleTouched) o.handle = '';
+      var id = 'f-' + k, e = $(id); if (e && e.value !== v) e.value = v;
       persist();
     },
     changed: function () { render(); }
@@ -98,7 +98,7 @@
       var v = clean(e.value, f[1]);
       if (f[0] === 'handle') { v = v.replace(/^@/, '').replace(/[^A-Za-z0-9._]/g, ''); handleTouched = !!v; }
       o[f[0]] = v;
-      if (f[0] === 'biz' \u0026\u0026 !handleTouched) o.handle = '';
+      if (f[0] === 'biz' && !handleTouched) o.handle = '';
       persist(); render();
     });
   });
@@ -139,7 +139,7 @@
   var curPane = 'brand';
   function panes() {
     var p = [['brand', 'Logo \u0026 email'], ['social', 'Social bios']];
-    if (kit() \u0026\u0026 kit().posts) p.push(['posts', 'Posts']);
+    if (kit() && kit().posts) p.push(['posts', 'Posts']);
     if (hasCards()) p.push(['cards', 'Cards']);
     if (o.ad) p.push(['ad', 'Ad']);
     return p;
@@ -175,7 +175,7 @@
       '<table class="td"><tbody>' +
       '<tr><th>Colors</th><td><span class="chip" style="background:' + o.bg + '"></span><span class="chip" style="background:' + o.ac + '"></span> ' + esc(pal) + '</td></tr>' +
       '<tr><th>Font style</th><td>' + esc(f.n) + '</td></tr>' +
-      '<tr><th>Web address</th><td>' + esc(siteAddr()) + (K \u0026\u0026 K.domain ? '' : ' <span class="small">(free address)</span>') + '</td></tr>' +
+      '<tr><th>Web address</th><td>' + esc(siteAddr()) + (K && K.domain ? '' : ' <span class="small">(free address)</span>') + '</td></tr>' +
       '<tr><th>Business email</th><td>' + (em.length ? em.map(esc).join('<br>') : 'Not in Starter. Launch Kit adds hello@' + esc(sl()) + '.com') + '</td></tr>' +
       '</tbody></table>';
   }
@@ -203,7 +203,7 @@
       '<p class="small">Example layout. Ad Starter gives you the ad text, image design and audience settings for Meta' + (o.adExtra ? ' plus ' + esc(o.platform) : '') + '. You run it and pay for ad spend in your own account. We don’t promise results.</p>';
   }
   function cardDesign() {
-    return C.normalize({ t: o.t, p: o.p, bg: o.bg, ac: o.ac, f: o.f, biz: o.biz, name: o.name, title: o.title, phone: o.phone, email: o.email || (kit() \u0026\u0026 kit().domain ? 'hello@' + sl() + '.com' : ''), web: '@' + handle(), tag: o.tag || typeOf(o).tag });
+    return C.normalize({ t: o.t, p: o.p, bg: o.bg, ac: o.ac, f: o.f, biz: o.biz, name: o.name, title: o.title, phone: o.phone, email: o.email || (kit() && kit().domain ? 'hello@' + sl() + '.com' : ''), web: '@' + handle(), tag: o.tag || typeOf(o).tag });
   }
   function renderCards() { if (!hasCards()) return; var d = cardDesign(); C.draw($('bk-front'), d, 'front', {}); C.draw($('bk-back'), d, 'back', {}); }
   function renderIncl() {
@@ -221,9 +221,9 @@
     opts.forEach(function (k) {
       var E = S.EXTRAS[k], lab = el('label', 'opt' + (o.print === k ? ' on' : ''));
       var name = k ? S.itemName(o, k) : (o.kit === 'plus' ? 'Just the 100 cards included in Plus' : 'No printing');
-      var desc = k ? (o.kit === 'plus' \u0026\u0026 E.plusDesc ? E.plusDesc : E.desc) : (o.kit === 'plus' ? 'Already in your kit. Shipped to a US address.' : 'You still get a digital logo you can use anywhere.');
+      var desc = k ? (o.kit === 'plus' && E.plusDesc ? E.plusDesc : E.desc) : (o.kit === 'plus' ? 'Already in your kit. Shipped to a US address.' : 'You still get a digital logo you can use anywhere.');
       lab.innerHTML = '<input type="radio" name="print" value="' + k + '"' + (o.print === k ? ' checked' : '') + '><span><b>' + esc(name) + '</b><small>' + esc(desc) + '</small></span><em>' + (k ? '+' + S.money(E.price) : (o.kit === 'plus' ? 'Included' : '$0')) + '</em>';
-      lab.querySelector('input').addEventListener('change', function () { o.print = k; if (S.EXTRAS[k] \u0026\u0026 S.EXTRAS[k].cards) curPane = 'cards'; persist(); render(); });
+      lab.querySelector('input').addEventListener('change', function () { o.print = k; if (S.EXTRAS[k] && S.EXTRAS[k].cards) curPane = 'cards'; persist(); render(); });
       po.appendChild(lab);
     });
     if (o.kit === 'plus') po.appendChild(el('p', 'small', 'Plus cards ship in the US only. Outside the US? Pick Launch Kit and add the International print pack.'));
@@ -291,14 +291,14 @@
 
   // ---------- flow ----------
   var shown = 1;
-  function show(n) { if (n > shown) shown = n; for (var i = 2; i <= 4; i++) $('step' + i).hidden = i > shown; renderBar(); if (SB \u0026\u0026 shown >= 2 \u0026\u0026 kit()) SB.refresh(); }
-  function scrollTo(id) { var e = $(id); if (e \u0026\u0026 e.scrollIntoView) setTimeout(function () { e.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 30); }
+  function show(n) { if (n > shown) shown = n; for (var i = 2; i <= 4; i++) $('step' + i).hidden = i > shown; renderBar(); if (SB && shown >= 2 && kit()) SB.refresh(); }
+  function scrollTo(id) { var e = $(id); if (e && e.scrollIntoView) setTimeout(function () { e.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 30); }
   function needBiz(msgId) { if (o.biz.trim()) return true; var m = $(msgId) || $('msg2'); m.className = 'msg err'; m.textContent = 'Add your business name first. Everything in your preview uses it.'; show(2); scrollTo('step2'); setTimeout(function () { $('f-biz').focus(); }, 350); return false; }
   $('to3').addEventListener('click', function () { if (!needBiz('msg2')) return; $('msg2').className = ''; $('msg2').textContent = ''; show(3); scrollTo('step3'); });
   $('to4').addEventListener('click', function () { if (!needBiz('msg2')) return; show(4); render(); scrollTo('step4'); });
-  document.addEventListener('click', function (e) { var a = e.target.closest \u0026\u0026 e.target.closest('[data-go]'); if (a) { e.preventDefault(); scrollTo('step' + a.getAttribute('data-go')); } });
+  document.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('[data-go]'); if (a) { e.preventDefault(); scrollTo('step' + a.getAttribute('data-go')); } });
   // Pay stays disabled until both the terms box and the age/parent box are ticked.
-  function syncPay() { $('pay').disabled = !($('agree').checked \u0026\u0026 $('age-ok').checked); }
+  function syncPay() { $('pay').disabled = !($('agree').checked && $('age-ok').checked); }
   $('agree').addEventListener('change', syncPay);
   $('age-ok').addEventListener('change', syncPay);
   syncPay();
@@ -328,9 +328,9 @@
 
   function pressed(sel, attr, val) { var b = document.querySelectorAll(sel); for (var i = 0; i < b.length; i++) b[i].setAttribute('aria-pressed', String(b[i].dataset[attr] === String(val))); }
   function pushFields() {
-    Object.keys(FIELDS).forEach(function (id) { var e = $(id), v = o[FIELDS[id][0]] || ''; if (e !== document.activeElement \u0026\u0026 e.value !== v) e.value = v; });
-    var sv = (o.services || []).join('\n'); if ($('f-services') !== document.activeElement \u0026\u0026 $('f-services').value !== sv) $('f-services').value = sv;
-    if ($('f-about') !== document.activeElement \u0026\u0026 $('f-about').value !== (o.about || '')) $('f-about').value = o.about || '';
+    Object.keys(FIELDS).forEach(function (id) { var e = $(id), v = o[FIELDS[id][0]] || ''; if (e !== document.activeElement && e.value !== v) e.value = v; });
+    var sv = (o.services || []).join('\n'); if ($('f-services') !== document.activeElement && $('f-services').value !== sv) $('f-services').value = sv;
+    if ($('f-about') !== document.activeElement && $('f-about').value !== (o.about || '')) $('f-about').value = o.about || '';
   }
   function render() {
     var ks = document.querySelectorAll('.kit');
@@ -346,7 +346,7 @@
   if (SB) SB.init();
   if (o.kit) { show(o.biz ? 3 : 2); }
   render();
-  if (o.kit \u0026\u0026 qs.get('kit')) scrollTo('step2');
-  if (document.fonts \u0026\u0026 document.fonts.ready) document.fonts.ready.then(renderCards);
+  if (o.kit && qs.get('kit')) scrollTo('step2');
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(renderCards);
   window.LKBuild = { order: function () { return o; } };
 })();
