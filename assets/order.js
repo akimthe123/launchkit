@@ -62,7 +62,7 @@
 
   // details + email
   var K = S.KITS[o.kit], pal = o.p === 'x' ? 'Custom (' + o.bg + ' / ' + o.ac + ')' : C ? C.PALETTES[o.p - 1].n : '', fnt = C ? C.FONTS[(o.f || 1) - 1].n : '';
-  var rows = [['Kit', K.name], ['Business name', o.biz], ['Type', o.type], ['City or area', o.city], ['Tagline', o.tag], ['Handle', o.handle ? '@' + o.handle : ''], ['Colors', pal], ['Font', fnt]];
+  var rows = [['Kit', K.name], ['Business name', o.biz], ['Type', o.type === 'other' && o.typeOther ? 'Other (typed by customer): ' + String(o.typeOther).replace(/[\u0000-\u001f\u007f<>]/g, ' ').slice(0, 60) : (o.typeName || o.type)], ['City or area', o.city], ['Tagline', o.tag], ['Handle', o.handle ? '@' + o.handle : ''], ['Colors', pal], ['Font', fnt]];
   // Domain the customer picked in the builder, plus backups (Launch Kit / Plus). Starter gets a free address.
   var DOM_OK = ['com', 'net', 'org', 'us', 'dev', 'app', 'xyz'];
   var domOk = function (d) { var m = /^([a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)\.([a-z]+)$/.exec(String(d || '')); return !!(m && DOM_OK.indexOf(m[2]) > -1); };
