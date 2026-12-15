@@ -1,4 +1,4 @@
-/* LaunchKit business card designer. No backend: everything stays in this browser until the customer emails it. */
+/* FirstShopSign business card designer. No backend: everything stays in this browser until the customer emails it. */
 (function () {
   'use strict';
   var W = 1050, H = 600; // 3.5 x 2 in at 300 dpi
@@ -68,7 +68,7 @@
   }
   function mailto(d, support, orderRef) {
     var x = describe(d), L = [];
-    L.push('Hi LaunchKit, here is my business card design.', '');
+    L.push('Hi FirstShopSign, here is my business card design.', '');
     L.push('Template: ' + x.template, 'Colors: ' + x.palette, 'Font: ' + x.font, '');
     L.push('Business name: ' + d.biz, 'Name: ' + d.name, 'Title: ' + d.title, 'Phone: ' + d.phone, 'Email: ' + d.email, 'Website or handle: ' + d.web, 'Tagline: ' + d.tag, '');
     L.push('Design code: ' + code(d));
