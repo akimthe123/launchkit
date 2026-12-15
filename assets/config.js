@@ -1,5 +1,5 @@
 /* =====================================================================
-   LaunchKit site config (live).
+   FirstShopSign site config (live).
    Buy buttons open live Stripe Payment Links on acct_1UdDZqFQACUWluox.
    ===================================================================== */
 window.LK = {
