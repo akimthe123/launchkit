@@ -19,7 +19,7 @@
     var url = LK.links && LK.links[key];
     if (LK.checkoutSoon) {
       var planName = buys[j].closest('.plan') ? buys[j].closest('.plan').querySelector('h3').textContent.trim() : (buys[j].closest('.addon') ? buys[j].closest('.addon').querySelector('b').textContent.trim() : key);
-      buys[j].href = 'mailto:' + LK.supportEmail + '?subject=' + encodeURIComponent('LaunchKit: reserve ' + planName);
+      buys[j].href = 'mailto:' + LK.supportEmail + '?subject=' + encodeURIComponent('FirstShopSign: reserve ' + planName);
       buys[j].textContent = buys[j].closest('.addon') ? 'Opening soon: email us' : 'Opening soon: email us to reserve';
       buys[j].classList.add('soon-btn');
       continue;
@@ -46,7 +46,7 @@
   if (LK.tallyFormId) {
     var f = document.createElement('iframe');
     f.src = 'https://tally.so/embed/' + encodeURIComponent(LK.tallyFormId) + '?hideTitle=1&transparentBackground=1&dynamicHeight=1';
-    f.title = 'LaunchKit waitlist signup'; f.loading = 'lazy';
+    f.title = 'FirstShopSign waitlist signup'; f.loading = 'lazy';
     card.appendChild(f);
     var s = document.createElement('script');
     s.src = 'https://tally.so/widgets/embed.js';
@@ -67,7 +67,7 @@
     '<label>Email<input type="email" name="email" autocomplete="email" inputmode="email" required maxlength="200"></label>' +
     '<label>What kind of business? (optional)<select name="business_type"><option value="">Choose one</option><option>Food</option><option>Beauty</option><option>Fitness</option><option>Creative</option><option>Tutoring</option><option>Online shop</option><option>Tech</option><option>Pet care</option><option>Home services</option><option>Events</option><option>Something else</option></select></label>' +
     '<input class="hp" type="text" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">' +
-    '<label class="check-row"><input type="checkbox" name="age_ok" required><span>I’m 13 or older, and I’m okay with LaunchKit emailing me about it.</span></label>' +
+    '<label class="check-row"><input type="checkbox" name="age_ok" required><span>I’m 13 or older, and I’m okay with FirstShopSign emailing me about it.</span></label>' +
     '<button class="btn" type="submit">Join the waitlist</button>' +
     '<div id="wl-status" role="status" aria-live="polite"></div></form>';
   var form = document.getElementById('wl'), st = document.getElementById('wl-status');
@@ -79,7 +79,7 @@
     if (d.get('botcheck')) return;
     var btn = form.querySelector('button'); btn.disabled = true; btn.textContent = 'Sending…';
     fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify({ access_key: LK.web3formsKey, subject: 'LaunchKit waitlist signup', from_name: 'LaunchKit waitlist', name: d.get('name'), email: email, business_type: d.get('business_type') || '', source: location.href }) })
+      body: JSON.stringify({ access_key: LK.web3formsKey, subject: 'FirstShopSign waitlist signup', from_name: 'FirstShopSign waitlist', name: d.get('name'), email: email, business_type: d.get('business_type') || '', source: location.href }) })
       .then(function (r) { return r.json(); })
       .then(function (j) { if (j && j.success) { form.reset(); st.className = 'msg ok'; st.textContent = 'You’re on the list. We’ll email you when there’s news.'; btn.textContent = 'Joined ✓'; } else throw new Error('fail'); })
       .catch(function () { st.className = 'msg err'; st.textContent = 'Something went wrong. Please try again in a minute.'; btn.disabled = false; btn.textContent = 'Join the waitlist'; });
