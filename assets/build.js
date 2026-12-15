@@ -1,11 +1,11 @@
-/* LaunchKit "Build your kit": pick a kit, customize, preview, add extras, review, pay. */
+/* FirstShopSign "Build your kit": pick a kit, customize, preview, add extras, review, pay. */
 (function () {
   'use strict';
   var S = window.LKShop, C = window.LKCards, LK = window.LK || {};
   if (!S || !C) return;
   var $ = function (id) { return document.getElementById(id); };
   function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
-  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '\u0026amp;', '<': '\u0026lt;', '>': '\u0026gt;', '"': '\u0026quot;', "'": '\u0026#39;' }[c]; }); }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&', '<': '<', '>': '>', '"': '"', "'": '&#39;' }[c]; }); }
   function clean(s, n) { return String(s == null ? '' : s).replace(/[\u0000-\u001f\u007f]/g, ' ').replace(/\s+/g, ' ').replace(/^\s+/, '').slice(0, n); }
 
   var TYPES = [
@@ -306,7 +306,7 @@
   // ---------- previews ----------
   var curPane = 'brand';
   function panes() {
-    var p = [['brand', 'Logo \u0026 email'], ['social', 'Social bios']];
+    var p = [['brand', 'Logo & email'], ['social', 'Social bios']];
     if (kit() && kit().posts) p.push(['posts', 'Posts']);
     if (hasCards()) p.push(['cards', 'Cards']);
     if (o.ad) p.push(['ad', 'Ad']);
@@ -446,7 +446,7 @@
   function renderSummary() {
     var K = kit(); if (!K) return;
     var pays = S.payments(o), ex = S.extrasOf(o), tot = S.total(o);
-    var rows = '<tr><th>LaunchKit ' + esc(K.name) + (K.was ? ' <span class="small">(founding price, regular ' + S.money(K.was) + ')</span>' : '') + '</th><td>' + S.money(K.price) + '</td></tr>';
+    var rows = '<tr><th>FirstShopSign ' + esc(K.name) + (K.was ? ' <span class="small">(founding price, regular ' + S.money(K.was) + ')</span>' : '') + '</th><td>' + S.money(K.price) + '</td></tr>';
     ex.forEach(function (k) { rows += '<tr><th>' + esc(S.itemName(o, k)) + (k === 'adExtra' ? ' (' + esc(o.platform) + ')' : '') + '</th><td>' + S.money(S.EXTRAS[k].price) + '</td></tr>'; });
     $('sum').innerHTML = '<h3>Your order</h3><p class="small">For <b>' + esc(bizName()) + '</b> · <span id="sum-type">' + esc(typeOf(o).n) + '</span> · ' + esc(o.p === 'x' ? 'Custom' : C.PALETTES[o.p - 1].n) + ' colors · ' + esc(font().n) + ' font</p>' +
       '<table class="td sumt"><tbody>' + rows + '<tr class="tot"><th>Total</th><td>' + S.money(tot) + '</td></tr></tbody></table>' +
