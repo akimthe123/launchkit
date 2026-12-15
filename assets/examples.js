@@ -2,24 +2,22 @@
 (function () {
   'use strict';
   var EX = [
-    { name: 'Northline Heating and Air', mark: 'NH', kind: 'HVAC', city: 'Portland, OR', tag: 'Furnace and AC repair, installs and tune-ups.', bg: '#F2F7FB', ink: '#0B2540', ac: '#0E6BA8', cta: 'Request a quote', sv: ['Furnace repair', 'AC installs', 'Seasonal tune-ups'], handle: '@northlineair',
-      bio: 'Furnace and AC repair, installs and tune-ups. Serving the Portland, OR area. Request a quote below.' },
-    { name: 'Greenleaf Landscaping', mark: 'GL', kind: 'Landscaping', city: 'Beaverton, OR', tag: 'Lawn care, garden beds and seasonal cleanups.', bg: '#F2F8F1', ink: '#14301C', ac: '#26733F', cta: 'Request an estimate', sv: ['Lawn care', 'Garden beds', 'Seasonal cleanups'], handle: '@greenleafyards',
-      bio: 'Lawn care, garden beds and seasonal cleanups. Serving Beaverton, OR. Request an estimate below.' },
-    { name: 'Brightside Home Cleaning', mark: 'BC', kind: 'Cleaning', city: 'Gresham, OR', tag: 'Regular, deep and move-out cleaning for homes.', bg: '#F1F9F7', ink: '#0F2D2A', ac: '#0B7A6E', cta: 'Book a cleaning', sv: ['Regular cleaning', 'Deep cleaning', 'Move-out cleaning'], handle: '@brightsidecleaning',
-      bio: 'Regular, deep and move-out cleaning for homes in Gresham, OR. Message us to book.' }
+    { name: 'Brightbyte Web Studio', mark: 'BW', kind: 'Tech', city: 'Online', tag: 'Websites and simple web apps for small businesses.', bg: '#F8FAFC', ink: '#0B1220', ac: '#2563EB', cta: 'Start a project', sv: ['Business websites', 'Simple web apps', 'Website care'], handle: '@brightbyteweb',
+      bio: 'Clean, fast websites and simple web apps for small businesses. Start a project below.', img: 'assets/example-tech.jpg', alt: 'Sample website for a made-up tech business, Brightbyte Web Studio' },
+    { name: 'Ironwood Build Co.', mark: 'IB', kind: 'Construction', city: 'Portland, OR', tag: 'Remodels, additions and repairs with clear quotes.', bg: '#FAF8F5', ink: '#1C1917', ac: '#C2410C', cta: 'Request an estimate', sv: ['Kitchen and bath remodels', 'Additions and framing', 'Repairs and renovations'], handle: '@ironwoodbuildco',
+      bio: 'Remodels, additions and repairs in the Portland, OR area. Request an estimate below.', img: 'assets/example-construction.jpg', alt: 'Sample website for a made-up construction company, Ironwood Build Co.' },
+    { name: 'Chainwise Market Brief', mark: 'CM', kind: 'Crypto and markets', city: 'Online', tag: 'Crypto market news, explainers and learning guides.', bg: '#0B1120', ink: '#F1F5F9', ac: '#4F46E5', cta: 'Read the brief', sv: ['Daily market brief', 'Beginner guides', 'Watchlist tracker'], handle: '@chainwisebrief',
+      bio: 'Plain-English crypto market news and beginner guides. Educational only, not financial advice.', img: 'assets/example-crypto.jpg', alt: 'Sample website for a made-up crypto market news and education brand, Chainwise Market Brief',
+      note: 'Educational content only. Not financial advice.' }
   ];
   function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
   function mark(x, size) { var m = el('span', 'ex-mark', x.mark); m.style.cssText = 'width:' + size + 'px;height:' + size + 'px;font-size:' + Math.max(12, Math.round(size * 0.38)) + 'px;background:' + x.ac; m.setAttribute('aria-hidden', 'true'); return m; }
   function card(x) {
     var c = el('article', 'ex');
     var top = el('div', 'ex-top'); top.appendChild(el('h3', '', x.kind)); top.appendChild(el('span', 'ex-badge', 'Example')); c.appendChild(top);
-    var site = el('div', 'ex-site'); site.style.background = x.bg; site.style.color = x.ink;
-    var nav = el('div', 'ex-nav'); nav.appendChild(mark(x, 26)); nav.appendChild(el('span', '', x.name)); site.appendChild(nav);
-    var hero = el('div', 'ex-hero'); hero.appendChild(el('h4', '', x.name)); hero.appendChild(el('p', '', x.tag + ' ' + x.city + '.'));
-    var b = el('span', 'ex-btn', x.cta); b.style.background = x.ac; hero.appendChild(b); site.appendChild(hero);
-    var sv = el('div', 'ex-sv'); x.sv.forEach(function (t) { var d = el('div', '', t); d.style.borderColor = x.ac; sv.appendChild(d); }); site.appendChild(sv);
-    site.appendChild(el('div', 'ex-foot', 'Made-up example business')); c.appendChild(site);
+    var site = el('div', 'ex-site ex-shot');
+    var im = document.createElement('img'); im.src = x.img; im.alt = x.alt; im.width = 440; im.height = 1019; im.loading = 'lazy'; im.decoding = 'async';
+    site.appendChild(im); c.appendChild(site);
     var lg = el('div'); lg.appendChild(el('p', 'ex-h', 'Logo and colors'));
     var br = el('div', 'ex-brand'); br.appendChild(mark(x, 48)); var nm = el('div'); nm.appendChild(el('b', '', x.name)); br.appendChild(nm); lg.appendChild(br);
     var ch = el('div', 'ex-chips');
@@ -28,6 +26,7 @@
     var so = el('div'); so.appendChild(el('p', 'ex-h', 'Social bio'));
     var sc = el('div', 'ex-soc'); var row = el('div', 'row'); row.appendChild(mark(x, 36)); var h = el('div'); h.appendChild(el('b', '', x.handle)); h.appendChild(document.createElement('br')); h.appendChild(el('small', '', x.kind + ' · ' + x.city)); row.appendChild(h); sc.appendChild(row); sc.appendChild(el('p', '', x.bio));
     so.appendChild(sc); c.appendChild(so);
+    if (x.note) c.appendChild(el('p', 'ex-disc', x.note));
     return c;
   }
   var boxes = document.querySelectorAll('[data-examples]');
