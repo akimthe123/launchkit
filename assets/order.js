@@ -63,6 +63,15 @@
   // details + email
   var K = S.KITS[o.kit], pal = o.p === 'x' ? 'Custom (' + o.bg + ' / ' + o.ac + ')' : C ? C.PALETTES[o.p - 1].n : '', fnt = C ? C.FONTS[(o.f || 1) - 1].n : '';
   var rows = [['Kit', K.name], ['Business name', o.biz], ['Type', o.type], ['City or area', o.city], ['Tagline', o.tag], ['Handle', o.handle ? '@' + o.handle : ''], ['Colors', pal], ['Font', fnt]];
+  // Domain the customer picked in the builder, plus backups (Launch Kit / Plus). Starter gets a free address.
+  var DOM_OK = ['com', 'net', 'org', 'us', 'dev', 'app', 'xyz'];
+  var domOk = function (d) { var m = /^([a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)\.([a-z]+)$/.exec(String(d || '')); return !!(m && DOM_OK.indexOf(m[2]) > -1); };
+  var bizSlug = S.slug(o.biz, 30) || 'yourbiz';
+  if (K.domain) {
+    rows.push(['Domain', domOk(o.domain) ? o.domain : bizSlug + '.com (not picked, use the closest free name)']);
+    var bks = (o.domBackups || []).filter(function (d) { return domOk(d) && d !== o.domain; }).slice(0, 2);
+    rows.push(['Backup domains', bks.length ? bks.join(', ') : 'None']);
+  } else rows.push(['Web address', bizSlug + '.pages.dev (free address)']);
   var cards = K.cards || S.extrasOf(o).some(function (k) { return S.EXTRAS[k].cards; });
   if (cards) rows.push(['Card layout', C ? C.TEMPLATES[(o.t || 1) - 1] : ''], ['Name on card', o.name], ['Title', o.title], ['Phone', o.phone], ['Email on card', o.email]);
   if (!cards) { if (o.phone) rows.push(['Phone', o.phone]); if (o.email) rows.push(['Email', o.email]); }
