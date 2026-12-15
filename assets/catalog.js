@@ -1,4 +1,4 @@
-/* LaunchKit catalog + saved order. Shared by build.html and thank-you.html. No backend: the order lives in this browser. */
+/* FirstShopSign catalog + saved order. Shared by build.html and thank-you.html. No backend: the order lives in this browser. */
 (function () {
   'use strict';
   var KITS = {
@@ -40,7 +40,7 @@
     return out;
   }
   function total(o) { var t = KITS[o.kit] ? KITS[o.kit].price : 0; extrasOf(o).forEach(function (k) { t += EXTRAS[k].price; }); return t; }
-  function itemName(o, k) { if (KITS[k]) return 'LaunchKit ' + KITS[k].name; var e = EXTRAS[k]; return (o && o.kit === 'plus' && e.plusName) ? e.plusName : e.name; }
+  function itemName(o, k) { if (KITS[k]) return 'FirstShopSign ' + KITS[k].name; var e = EXTRAS[k]; return (o && o.kit === 'plus' && e.plusName) ? e.plusName : e.name; }
   function priceOf(k) { return KITS[k] ? KITS[k].price : EXTRAS[k].price; }
   // Payments needed. A Stripe Payment Link charges one product, so each item is its own checkout,
   // unless LK.combos has a link that covers several items at once (keys like "launch+printCards").
