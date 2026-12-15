@@ -27,8 +27,8 @@
 
   function fresh(prev) {
     var o = { v: 1, ref: S.newRef(), kit: '', biz: '', type: 'service', city: '', tag: '', handle: '', p: 1, bg: '#0F1226', ac: '#7C6CFF', f: 1, t: 1, name: '', title: '', phone: '', email: '', print: '', ad: false, adExtra: false, aiChat: false, platform: 'TikTok', paid: {}, pending: '', created: Date.now() };
-    if (prev) ['biz', 'type', 'city', 'tag', 'handle', 'p', 'bg', 'ac', 'f', 't', 'name', 'title', 'phone', 'email', 'about'].forEach(function (k) { if (prev[k] != null) o[k] = prev[k]; });
-    if (prev) { try { if (prev.services) o.services = JSON.parse(JSON.stringify(prev.services)); if (prev.layout) o.layout = JSON.parse(JSON.stringify(prev.layout)); } catch (e) { /* ignore */ } }
+    if (prev) ['biz', 'type', 'city', 'tag', 'handle', 'p', 'bg', 'ac', 'f', 't', 'name', 'title', 'phone', 'email', 'about', 'domain', 'domName'].forEach(function (k) { if (prev[k] != null) o[k] = prev[k]; });
+    if (prev) { try { if (prev.services) o.services = JSON.parse(JSON.stringify(prev.services)); if (prev.layout) o.layout = JSON.parse(JSON.stringify(prev.layout)); if (prev.domBackups) o.domBackups = prev.domBackups.slice(0, 2); } catch (e) { /* ignore */ } }
     return o;
   }
   var saved = S.load();
@@ -49,7 +49,12 @@
   function tagline() { return o.tag.trim() || typeOf(o).tag; }
   function handle() { var h = String(o.handle || '').replace(/[^A-Za-z0-9._]/g, '').slice(0, 30); return h || sl().slice(0, 30); }
   function kit() { return S.KITS[o.kit]; }
-  function siteAddr() { return kit() && kit().domain ? sl() + '.com' : sl() + '.pages.dev'; }
+  // Domain endings included with Launch Kit / Plus (year-1 cost about $15 or less). Pricier ones are shown greyed out.
+  var DOM_OK = ['com', 'net', 'org', 'us', 'dev', 'app', 'xyz'], DOM_NO = ['co', 'io', 'shop', 'biz'];
+  function domOk(d) { var m = /^([a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)\.([a-z]+)$/.exec(String(d || '')); return !!(m && DOM_OK.indexOf(m[2]) > -1); }
+  function domain() { return domOk(o.domain) ? o.domain : sl() + '.com'; }
+  function backups() { return (o.domBackups || []).filter(function (d) { return domOk(d) && d !== domain(); }).slice(0, 2); }
+  function siteAddr() { return kit() && kit().domain ? domain() : sl() + '.pages.dev'; }
   function hasCards() { return (kit() && kit().cards) || S.extrasOf(o).some(function (k) { return S.EXTRAS[k].cards; }); }
   function font() { return C.FONTS[(o.f || 1) - 1]; }
   function lum(h) { var r = parseInt(h.substr(1, 2), 16), g = parseInt(h.substr(3, 2), 16), b = parseInt(h.substr(5, 2), 16); return (0.299 * r + 0.587 * g + 0.114 * b) / 255; }
@@ -57,7 +62,7 @@
   function initials() { var w = bizName().split(/\s+/).filter(Boolean); return ((w[0] || 'Y')[0] + (w[1] ? w[1][0] : '')).toUpperCase(); }
   function igBio() { var t = typeOf(o), L = [tagline()]; if (o.city.trim()) L.push('📍 ' + o.city.trim()); L.push(t.cta + ' 👇'); return L.join('\n').slice(0, 150); }
   function ttBio() { return (tagline() + (o.city.trim() ? ' · ' + o.city.trim() : '')).slice(0, 80); }
-  function emails() { var n = kit() ? kit().emails : 0, d = sl() + '.com', list = ['hello@' + d, 'orders@' + d, 'you@' + d]; return list.slice(0, n); }
+  function emails() { var n = kit() ? kit().emails : 0, d = domain(), list = ['hello@' + d, 'orders@' + d, 'you@' + d]; return list.slice(0, n); }
 
   // ---------- step 1: kits ----------
   var kitsBox = $('kits');
@@ -78,7 +83,7 @@
   // ---------- live website builder ----------
   var SB = window.LKSite ? window.LKSite.create({
     o: o, persist: persist, typeOf: function () { return typeOf(o); }, bizName: bizName, tagline: tagline, font: font, ink: ink, initials: initials, siteAddr: siteAddr,
-    kitKey: function () { return o.kit; }, defaultEmail: function () { return kit() && kit().domain ? 'hello@' + sl() + '.com' : 'Your email'; },
+    kitKey: function () { return o.kit; }, defaultEmail: function () { return kit() && kit().domain ? 'hello@' + domain() : 'Your email'; },
     setField: function (k, v) {
       o[k] = v; if (k === 'biz' && !handleTouched) o.handle = '';
       var id = 'f-' + k, e = $(id); if (e && e.value !== v) e.value = v;
@@ -86,6 +91,132 @@
     },
     changed: function () { render(); }
   }) : null;
+
+
+  // ---------- domain search (Launch Kit / Plus) ----------
+  var domWrap = $('dom-wrap'), dom = { res: null, sugg: [], busy: false, msg: '', seq: 0, timer: 0, autoFor: '' };
+  function domNorm(raw) {
+    var s = String(raw || '').toLowerCase().trim().slice(0, 120).replace(/^[a-z]+:\/\//, '').replace(/^www\./, '').split(/[\/?#@]/)[0].replace(/\s+/g, '');
+    var parts = s.split('.').filter(Boolean), tld = '';
+    if (parts.length > 1) { tld = parts.pop().replace(/[^a-z]/g, ''); s = parts.join(''); }
+    var name = s.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/&/g, 'and').replace(/[^a-z0-9-]+/g, '').replace(/-+/g, '-').replace(/^-+|-+$/g, '').slice(0, 63).replace(/-+$/, '');
+    return name.length >= 2 ? { name: name, tld: tld } : null;
+  }
+  function domStatus(d) {
+    var all = (dom.res ? dom.res.results : []).concat(dom.sugg);
+    for (var i = 0; i < all.length; i++) if (all[i].domain === d) return all[i].status === 'available' ? 'available when checked' : all[i].status === 'taken' ? 'taken, pick another' : 'not checked yet';
+    return domOk(o.domain) ? '' : 'not checked yet';
+  }
+  function domEndpoint() { var u = LK.chatEndpoint || ''; return u ? u.replace(/\/+$/, '') + '/domain' : ''; }
+  function domFallback(q, msg) {
+    var want = DOM_OK.indexOf(q.tld) > -1 ? q.tld : 'com';
+    dom.res = { name: q.name, tld: want, results: [want].concat(DOM_OK.filter(function (t) { return t !== want; })).map(function (t) { return { domain: q.name + '.' + t, tld: t, status: 'unknown' }; }) };
+    dom.sugg = []; dom.msg = msg;
+  }
+  function domCheck() {
+    if (!domWrap || !kit() || !kit().domain) return;
+    var inp = $('dom-q'), q = domNorm(inp.value || sl());
+    clearTimeout(dom.timer);
+    if (!q) { dom.msg = 'Type at least 2 letters or numbers.'; renderDomain(); return; }
+    if (q.tld && DOM_OK.indexOf(q.tld) === -1) dom.notIncl = q.tld; else dom.notIncl = '';
+    var my = ++dom.seq, url = domEndpoint();
+    dom.busy = true; dom.msg = 'Checking ' + q.name + '…'; renderDomain();
+    if (!url || typeof fetch !== 'function') { dom.busy = false; domFallback(q, 'Live check isn’t available right now. You can still pick one. We’ll check it before we register it and use your backup if it’s taken.'); renderDomain(); return; }
+    var ctl = typeof AbortController === 'function' ? new AbortController() : null, to = setTimeout(function () { if (ctl) ctl.abort(); }, 9000);
+    fetch(url + '?name=' + encodeURIComponent(q.name + (q.tld ? '.' + q.tld : '')) + '&type=' + encodeURIComponent(o.type || '') + '&city=' + encodeURIComponent(o.city || ''), { signal: ctl ? ctl.signal : undefined })
+      .then(function (r) { if (r.status === 429) throw new Error('slow'); if (!r.ok) throw new Error('bad'); return r.json(); })
+      .then(function (j) {
+        if (my !== dom.seq) return;
+        if (!j || !j.results) throw new Error('bad');
+        dom.res = j; dom.sugg = j.suggestions || [];
+        var a = j.results.filter(function (x) { return x.status === 'available'; }).length;
+        dom.msg = j.results[0].status === 'available' ? j.results[0].domain + ' is free. Tap “Use this” to pick it.' : (a || dom.sugg.length ? j.results[0].domain + ' is ' + (j.results[0].status === 'taken' ? 'taken' : 'couldn’t be checked') + '. Here are free options.' : 'That name is taken on every included ending. Try another name.');
+      })
+      .catch(function (e) {
+        if (my !== dom.seq) return;
+        domFallback(q, e && e.message === 'slow' ? 'You’re checking a lot. Wait a minute and try again, or pick one below anyway.' : 'We couldn’t check right now. You can still pick one. We’ll check it before we register it and use your backup if it’s taken.');
+      })
+      .then(function () { clearTimeout(to); if (my !== dom.seq) return; dom.busy = false; renderDomain(); renderSummary(); renderSite(); });
+  }
+  function domPick(d, asBackup) {
+    if (!domOk(d)) return;
+    var bk = (o.domBackups || []).filter(function (x) { return domOk(x) && x !== d; });
+    if (asBackup) { if (d === o.domain) return; bk.push(d); }
+    else { if (domOk(o.domain) && o.domain !== d) bk.unshift(o.domain); o.domain = d; }
+    o.domBackups = bk.filter(function (x, i, a) { return x !== o.domain && a.indexOf(x) === i; }).slice(0, 2);
+    persist(); render();
+  }
+  function domRow(d, st, extra) {
+    var on = d === domain() && domOk(o.domain), isBk = backups().indexOf(d) > -1, label = { available: 'Available', taken: 'Taken', unknown: 'Couldn’t check', checking: 'Checking…', no: 'Not included' }[st];
+    var act = '';
+    if (st === 'no') act = '';
+    else if (on) act = '<span class="dom-tag">✓ Your pick</span>';
+    else if (isBk) act = '<span class="dom-tag">Backup</span><button type="button" class="alt" data-dact="unbak" data-d="' + esc(d) + '" aria-label="Remove ' + esc(d) + ' from backups">Remove</button>';
+    else if (st !== 'taken' && st !== 'checking') {
+      act = '<button type="button" data-dact="use" data-d="' + esc(d) + '">Use this</button>';
+      if (domOk(o.domain) && backups().length < 2) act += '<button type="button" class="alt" data-dact="bak" data-d="' + esc(d) + '">+ Backup</button>';
+    }
+    return '<div class="dom-row' + (on ? ' on' : '') + (st === 'no' ? ' off' : '') + '"><span class="dom-name">' + esc(d) + '</span><span class="dom-st st-' + st + '">' + label + '</span>' + (extra || '') + '<span class="dom-act">' + act + '</span></div>';
+  }
+  function renderDomain() {
+    if (!domWrap) return;
+    var K = kit(), on = !!(K && K.domain);
+    $('dom-on').hidden = !on; $('dom-off').hidden = !!on || !K;
+    if (!K) return;
+    if (!on) {
+      $('dom-off').innerHTML = '<p class="small" style="margin:0">Starter uses a free web address: <b>' + esc(sl()) + '.pages.dev</b>. Want your own domain, like ' + esc(sl()) + '.com? It’s included for year 1 with Launch Kit (' + S.money(S.KITS.launch.price) + ') and Plus.</p><button type="button" class="btn2" id="dom-up">Switch to Launch Kit</button>';
+      return;
+    }
+    var inp = $('dom-q'); inp.placeholder = sl();
+    if (inp !== document.activeElement && inp.value !== (o.domName || '')) inp.value = o.domName || '';
+    $('dom-go').disabled = dom.busy; $('dom-go').textContent = dom.busy ? 'Checking…' : 'Check';
+    $('dom-msg').textContent = dom.msg + (dom.notIncl ? ' .' + dom.notIncl + ' isn’t included, so we checked the included endings.' : '');
+    var h = '';
+    if (dom.res) {
+      dom.res.results.forEach(function (r) { h += domRow(r.domain, dom.busy ? 'checking' : r.status); });
+      h += '<p class="small dom-no">Not included (pricier endings): ' + DOM_NO.map(function (t) { return '.' + t; }).join(', ') + '</p>';
+    }
+    $('dom-list').innerHTML = h;
+    $('dom-sugg').innerHTML = dom.sugg.length && !dom.busy ? '<p class="dom-h">Free ideas close to your name</p><p class="small" style="margin:2px 0 0">Pick a name that doesn’t copy another company’s brand.</p><div class="dom-list">' + dom.sugg.map(function (s) { return domRow(s.domain, 'available'); }).join('') + '</div>' : '';
+    // When their first choice is taken, show the free ideas first so they don't have to scroll past the taken list.
+    var first = dom.res && dom.res.results[0], sg = $('dom-sugg'), ls = $('dom-list');
+    if (first && first.status !== 'available' && dom.sugg.length) { if (sg.nextSibling !== ls) ls.parentNode.insertBefore(sg, ls); }
+    else if (ls.nextSibling !== sg) ls.parentNode.insertBefore(sg, ls.nextSibling);
+    var bk = backups();
+    $('dom-pick').innerHTML = domOk(o.domain)
+      ? '<b>Your pick:</b> ' + esc(o.domain) + '<br><b>Backups:</b> ' + (bk.length ? bk.map(esc).join(', ') : '<span class="small">none yet. Tap “+ Backup” on 1–2 others in case your pick gets taken.</span>')
+      : '<span class="small">Nothing picked yet. If you skip this, we’ll use ' + esc(sl()) + '.com or the closest free name.</span>';
+  }
+  if (domWrap) {
+    domWrap.innerHTML = '<h3 class="bk-h3">Your domain</h3>' +
+      '<div id="dom-on"><p class="small dom-lead">Included for year 1 with your kit. Type the name you want and we’ll check which endings are free.</p>' +
+      '<div class="dom-search"><input type="text" id="dom-q" maxlength="80" autocapitalize="none" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="yourbiz" aria-label="Domain name you want"><button type="button" class="btn" id="dom-go">Check</button></div>' +
+      '<p id="dom-msg" class="small" role="status" aria-live="polite"></p><div id="dom-list" class="dom-list"></div><div id="dom-sugg"></div><div id="dom-pick" class="dom-pick"></div>' +
+      '<p class="small dom-note">We’ll register it for you after you order. If it gets taken before then, we’ll use your backup. Included endings: .com, .net, .org, .us, .dev, .app, .xyz. After year 1, renewal is billed to you at the registrar’s price (about $7–$15 a year for these endings).</p></div>' +
+      '<div id="dom-off" class="dom-off" hidden></div>';
+    $('dom-q').addEventListener('input', function () {
+      o.domName = clean($('dom-q').value, 80); persist();
+      clearTimeout(dom.timer); if (domNorm(o.domName)) dom.timer = setTimeout(domCheck, 900);
+    });
+    $('dom-q').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); domCheck(); } });
+    $('dom-go').addEventListener('click', domCheck);
+    domWrap.addEventListener('click', function (e) {
+      var t = e.target.closest ? e.target.closest('[data-dact],#dom-up') : null; if (!t) return;
+      if (t.id === 'dom-up') { var kb = document.querySelector('.kit[data-kit="launch"]'); if (kb) kb.click(); setTimeout(function () { scrollTo('dom-wrap'); domAuto(); }, 60); return; }
+      var d = t.getAttribute('data-d'), a = t.getAttribute('data-dact');
+      if (a === 'use') domPick(d, false); else if (a === 'bak') domPick(d, true);
+      else if (a === 'unbak') { o.domBackups = (o.domBackups || []).filter(function (x) { return x !== d; }); persist(); render(); }
+    });
+    $('f-biz').addEventListener('change', function () { if (!o.domName) domAuto(true); });
+  }
+  // Check the business name once, the first time the domain box is shown (or when the name changes and they haven't typed a domain).
+  function domAuto(force) {
+    if (!domWrap || !kit() || !kit().domain || !o.biz.trim()) return;
+    var key = o.domName || sl();
+    if (!force && dom.autoFor === key) return;
+    dom.autoFor = key; domCheck();
+  }
+  document.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('[data-go-dom]'); if (a) { e.preventDefault(); scrollTo('dom-wrap'); } });
 
   // ---------- step 2: fields ----------
   var typeSel = $('f-type');
@@ -164,7 +295,7 @@
     var K = kit() || S.KITS.starter;
     if (SB) SB.refresh();
     var n = $('site-note');
-    if (n) n.textContent = (K.domain ? 'Your own domain for year 1 (we pick the closest free name if ' + sl() + '.com is taken). ' : 'Starter uses a free web address. Get your own .com with Launch Kit or Plus. ') + 'Your kit includes ' + K.pages.length + (K.pages.length === 1 ? ' page' : ' pages') + '; the sections above make up your home page.';
+    if (n) n.textContent = (K.domain ? 'Your own domain for year 1: ' + domain() + (domOk(o.domain) ? '' : ' (check it in "Your domain" above)') + '. ' : 'Starter uses a free web address. Get your own domain with Launch Kit or Plus. ') + 'Your kit includes ' + K.pages.length + (K.pages.length === 1 ? ' page' : ' pages') + '; the sections above make up your home page.';
   }
   function renderBrand() {
     var f = font(), em = emails(), K = kit();
@@ -176,6 +307,7 @@
       '<tr><th>Colors</th><td><span class="chip" style="background:' + o.bg + '"></span><span class="chip" style="background:' + o.ac + '"></span> ' + esc(pal) + '</td></tr>' +
       '<tr><th>Font style</th><td>' + esc(f.n) + '</td></tr>' +
       '<tr><th>Web address</th><td>' + esc(siteAddr()) + (K && K.domain ? '' : ' <span class="small">(free address)</span>') + '</td></tr>' +
+      (K && K.domain && backups().length ? '<tr><th>Backup domains</th><td>' + backups().map(esc).join('<br>') + '</td></tr>' : '') +
       '<tr><th>Business email</th><td>' + (em.length ? em.map(esc).join('<br>') : 'Not in Starter. Launch Kit adds hello@' + esc(sl()) + '.com') + '</td></tr>' +
       '</tbody></table>';
   }
@@ -203,7 +335,7 @@
       '<p class="small">Example layout. Ad Starter gives you the ad text, image design and audience settings for Meta' + (o.adExtra ? ' plus ' + esc(o.platform) : '') + '. You run it and pay for ad spend in your own account. We don’t promise results.</p>';
   }
   function cardDesign() {
-    return C.normalize({ t: o.t, p: o.p, bg: o.bg, ac: o.ac, f: o.f, biz: o.biz, name: o.name, title: o.title, phone: o.phone, email: o.email || (kit() && kit().domain ? 'hello@' + sl() + '.com' : ''), web: '@' + handle(), tag: o.tag || typeOf(o).tag });
+    return C.normalize({ t: o.t, p: o.p, bg: o.bg, ac: o.ac, f: o.f, biz: o.biz, name: o.name, title: o.title, phone: o.phone, email: o.email || (kit() && kit().domain ? 'hello@' + domain() : ''), web: '@' + handle(), tag: o.tag || typeOf(o).tag });
   }
   function renderCards() { if (!hasCards()) return; var d = cardDesign(); C.draw($('bk-front'), d, 'front', {}); C.draw($('bk-back'), d, 'back', {}); }
   function renderIncl() {
@@ -266,6 +398,14 @@
     row('Section titles you changed', D.titles.join('; ')); row('Logo', D.logo);
     return '<h3 style="margin-top:18px">Your website layout</h3><table class="td" id="sum-site"><tbody>' + r + '</tbody></table>';
   }
+  function domainSummary(K) {
+    if (!K.domain) return '<h3 style="margin-top:18px">Your web address</h3><table class="td" id="sum-dom"><tbody><tr><th>Address</th><td style="text-align:left">' + esc(siteAddr()) + ' <span class="small">(free address)</span></td></tr></tbody></table>';
+    var st = domStatus(domain()), bk = backups();
+    return '<h3 style="margin-top:18px">Your domain</h3><table class="td" id="sum-dom"><tbody>' +
+      '<tr><th>Domain</th><td style="text-align:left">' + esc(domain()) + (st ? ' <span class="small">(' + esc(st) + ')</span>' : '') + '</td></tr>' +
+      '<tr><th>Backups</th><td style="text-align:left">' + (bk.length ? bk.map(esc).join(', ') : '<span class="small">None yet. <a href="#dom-wrap" data-go-dom="1">Add one</a></span>') + '</td></tr>' +
+      '</tbody></table><p class="small">We’ll register it for you after you order. If it gets taken before then, we’ll use your backup.</p>';
+  }
   function renderSummary() {
     var K = kit(); if (!K) return;
     var pays = S.payments(o), ex = S.extrasOf(o), tot = S.total(o);
@@ -273,6 +413,7 @@
     ex.forEach(function (k) { rows += '<tr><th>' + esc(S.itemName(o, k)) + (k === 'adExtra' ? ' (' + esc(o.platform) + ')' : '') + '</th><td>' + S.money(S.EXTRAS[k].price) + '</td></tr>'; });
     $('sum').innerHTML = '<h3>Your order</h3><p class="small">For <b>' + esc(bizName()) + '</b> · ' + esc(o.p === 'x' ? 'Custom' : C.PALETTES[o.p - 1].n) + ' colors · ' + esc(font().n) + ' font</p>' +
       '<table class="td sumt"><tbody>' + rows + '<tr class="tot"><th>Total</th><td>' + S.money(tot) + '</td></tr></tbody></table>' +
+      domainSummary(K) +
       websiteSummary() +
       '<p class="small">One-time, in US dollars. No subscription. ' + (K.domain ? 'After year 1, your domain renews with the registrar and is billed to you.' : '') + '</p>' +
       '<p class="small"><a href="#step1" data-go="1">Change kit</a> · <a href="#step2" data-go="2">Change design</a> · <a href="#step3" data-go="3">Change extras</a></p>';
@@ -341,6 +482,7 @@
     var st = document.querySelectorAll('.bk-steps li');
     for (var j = 0; j < st.length; j++) st[j].classList.toggle('on', +st[j].dataset.s <= shown);
     if (!kit()) { renderBar(); return; }
+    renderDomain(); if (kit().domain && shown >= 2) domAuto();
     renderTabs(); renderSite(); renderBrand(); renderSocial(); if (kit().posts) renderPosts(); renderCards(); if (o.ad) renderAd(); renderIncl(); renderExtras(); renderSummary(); renderBar();
   }
   if (SB) SB.init();
