@@ -9,25 +9,52 @@
   function clean(s, n) { return String(s == null ? '' : s).replace(/[\u0000-\u001f\u007f]/g, ' ').replace(/\s+/g, ' ').replace(/^\s+/, '').slice(0, n); }
 
   var TYPES = [
-    { k: 'service', n: 'Home services (lawn, cleaning, washing)', tag: 'Reliable help around your home', cta: 'Get a free quote', sv: ['Lawn mowing', 'Pressure washing', 'Yard cleanup'] },
-    { k: 'food', n: 'Food and treats', tag: 'Homemade treats, made fresh', cta: 'Order now', sv: ['Cookies', 'Cupcakes', 'Party trays'] },
-    { k: 'beauty', n: 'Beauty, hair and nails', tag: 'Look good, feel good', cta: 'Book now', sv: ['Nails', 'Lashes', 'Hair styling'] },
-    { k: 'fitness', n: 'Fitness and coaching', tag: 'Get stronger, one session at a time', cta: 'Book a session', sv: ['1-on-1 training', 'Group workouts', 'Meal tips'] },
-    { k: 'tutor', n: 'Tutoring and lessons', tag: 'Lessons that make it click', cta: 'Book a lesson', sv: ['Math help', 'Reading', 'Music lessons'] },
-    { k: 'pets', n: 'Pet care', tag: 'Happy pets, happy owners', cta: 'Book a visit', sv: ['Dog walking', 'Pet sitting', 'Washing'] },
-    { k: 'creative', n: 'Creative (photo, art, design)', tag: 'Creative work in your style', cta: 'See my work', sv: ['Photo shoots', 'Custom art', 'Design'] },
-    { k: 'shop', n: 'Online shop or resale', tag: 'Cool finds, fair prices', cta: 'Shop now', sv: ['New drops', 'Best sellers', 'Gift picks'] },
-    { k: 'tech', n: 'Tech help', tag: 'Tech help without the headache', cta: 'Get help', sv: ['Phone setup', 'PC repair', 'Wi-Fi fixes'] },
-    { k: 'events', n: 'Events and DJ', tag: 'Make your event one to remember', cta: 'Check dates', sv: ['Parties', 'Weddings', 'Community events'] },
-    { k: 'construction', n: 'Construction and remodeling', tag: 'Solid work, clear quotes, built to last', cta: 'Request an estimate', sv: ['Remodels', 'Additions and framing', 'Repairs'] },
-    { k: 'crypto', n: 'Crypto and markets (news, education)', tag: 'Market news and explainers in plain English', cta: 'Read the latest', sv: ['Market news', 'Beginner guides', 'Watchlist tracking'] },
-    { k: 'other', n: 'Something else', tag: 'Here to help', cta: 'Get in touch', sv: ['Service one', 'Service two', 'Service three'] }
+    { g: 'Home and local services', k: 'service', n: 'Home services (lawn, cleaning, washing)', tag: 'Reliable help around your home', cta: 'Get a free quote', sv: ['Lawn mowing', 'Pressure washing', 'Yard cleanup'] },
+    { g: 'Home and local services', k: 'lawn', n: 'Lawn care and landscaping', tag: 'Clean cuts and tidy yards', cta: 'Get a free quote', sv: ['Lawn mowing', 'Edging and trimming', 'Landscaping'] },
+    { g: 'Home and local services', k: 'cleaning', n: 'House and office cleaning', tag: 'A spotless space without the stress', cta: 'Book a cleaning', sv: ['House cleaning', 'Deep cleans', 'Move-out cleaning'] },
+    { g: 'Home and local services', k: 'pressure', n: 'Pressure washing', tag: 'Driveways, decks and siding, like new', cta: 'Get a free quote', sv: ['Driveways', 'Decks and patios', 'House siding'] },
+    { g: 'Home and local services', k: 'handyman', n: 'Handyman and repairs', tag: 'Small jobs done right', cta: 'Request a quote', sv: ['Repairs', 'Furniture assembly', 'Mounting and installs'] },
+    { g: 'Home and local services', k: 'construction', n: 'Construction and remodeling', tag: 'Solid work, clear quotes, built to last', cta: 'Request an estimate', sv: ['Remodels', 'Additions and framing', 'Repairs'] },
+    { g: 'Home and local services', k: 'hvac', n: 'HVAC (heating and cooling)', tag: 'Stay comfortable all year', cta: 'Schedule service', sv: ['Furnace service', 'AC tune-ups', 'Filter changes'] },
+    { g: 'Home and local services', k: 'trades', n: 'Plumbing and electrical', tag: 'Reliable fixes from people who show up', cta: 'Request service', sv: ['Repairs', 'Installs', 'Inspections'] },
+    { g: 'Home and local services', k: 'detailing', n: 'Auto detailing and car wash', tag: 'Your car, showroom clean', cta: 'Book a detail', sv: ['Interior detail', 'Exterior wash and wax', 'Full detail'] },
+    { g: 'Home and local services', k: 'moving', n: 'Moving and junk hauling', tag: 'Heavy lifting, handled', cta: 'Get a quote', sv: ['Local moves', 'Junk removal', 'Loading help'] },
+    { g: 'Home and local services', k: 'pets', n: 'Pet care and dog walking', tag: 'Happy pets, happy owners', cta: 'Book a visit', sv: ['Dog walking', 'Pet sitting', 'Washing'] },
+    { g: 'Home and local services', k: 'babysitting', n: 'Babysitting and childcare', tag: 'Caring help for busy families', cta: 'Check availability', sv: ['Date-night sitting', 'After-school care', 'Weekend help'] },
+    { g: 'Lessons and coaching', k: 'tutor', n: 'Tutoring and lessons', tag: 'Lessons that make it click', cta: 'Book a lesson', sv: ['Math help', 'Reading', 'Music lessons'] },
+    { g: 'Lessons and coaching', k: 'music', n: 'Music lessons', tag: 'Learn to play, at your pace', cta: 'Book a lesson', sv: ['Guitar', 'Piano', 'Voice'] },
+    { g: 'Lessons and coaching', k: 'fitness', n: 'Fitness and coaching', tag: 'Get stronger, one session at a time', cta: 'Book a session', sv: ['1-on-1 training', 'Group workouts', 'Meal tips'] },
+    { g: 'Beauty, photo and events', k: 'beauty', n: 'Beauty, hair and nails', tag: 'Look good, feel good', cta: 'Book now', sv: ['Nails', 'Lashes', 'Hair styling'] },
+    { g: 'Beauty, photo and events', k: 'barber', n: 'Barber shop', tag: 'Fresh cuts, clean lines', cta: 'Book a cut', sv: ['Haircuts', 'Fades', 'Beard trims'] },
+    { g: 'Beauty, photo and events', k: 'creative', n: 'Creative (photo, art, design)', tag: 'Creative work in your style', cta: 'See my work', sv: ['Photo shoots', 'Custom art', 'Design'] },
+    { g: 'Beauty, photo and events', k: 'video', n: 'Photo and video (weddings, events, brands)', tag: 'Moments captured the way you remember them', cta: 'Check dates', sv: ['Event photos', 'Videography', 'Portraits'] },
+    { g: 'Beauty, photo and events', k: 'events', n: 'Events and DJ', tag: 'Make your event one to remember', cta: 'Check dates', sv: ['Parties', 'Weddings', 'Community events'] },
+    { g: 'Food and selling', k: 'food', n: 'Food and treats', tag: 'Homemade treats, made fresh', cta: 'Order now', sv: ['Cookies', 'Cupcakes', 'Party trays'] },
+    { g: 'Food and selling', k: 'catering', n: 'Catering and meal prep', tag: 'Good food for every occasion', cta: 'Request a menu', sv: ['Party catering', 'Weekly meal prep', 'Custom menus'] },
+    { g: 'Food and selling', k: 'foodtruck', n: 'Food truck', tag: 'Find us, then follow your nose', cta: 'See where we are', sv: ['Menu', 'Event bookings', 'Weekly locations'] },
+    { g: 'Food and selling', k: 'shop', n: 'Online shop or resale', tag: 'Cool finds, fair prices', cta: 'Shop now', sv: ['New drops', 'Best sellers', 'Gift picks'] },
+    { g: 'Food and selling', k: 'clothing', n: 'Clothing brand', tag: 'Original designs, made to wear', cta: 'Shop the drop', sv: ['New drop', 'T-shirts and hoodies', 'Accessories'] },
+    { g: 'Food and selling', k: 'crafts', n: 'Handmade and crafts', tag: 'Handmade with care', cta: 'Shop handmade', sv: ['Custom orders', 'Gifts', 'Best sellers'] },
+    { g: 'Tech, online and other', k: 'tech', n: 'Tech help', tag: 'Tech help without the headache', cta: 'Get help', sv: ['Phone setup', 'PC repair', 'Wi-Fi fixes'] },
+    { g: 'Tech, online and other', k: 'webdesign', n: 'Web and design studio', tag: 'Websites and designs that look sharp', cta: 'Start a project', sv: ['Websites', 'Logos and branding', 'Social graphics'] },
+    { g: 'Tech, online and other', k: 'creator', n: 'Gaming, streaming and content', tag: 'Streams, videos and community', cta: 'Watch now', sv: ['Live streams', 'Videos', 'Merch'] },
+    { g: 'Tech, online and other', k: 'crypto', n: 'Crypto and markets (news, education)', tag: 'Market news and explainers in plain English', cta: 'Read the latest', sv: ['Market news', 'Beginner guides', 'Watchlist tracking'] },
+    { g: 'Tech, online and other', k: 'consulting', n: 'Consulting and freelance', tag: 'Expert help for your next project', cta: 'Book a call', sv: ['Consulting', 'Project work', 'Ongoing support'] },
+    { g: 'Tech, online and other', k: 'realestate', n: 'Real estate helper (photos, staging, showing prep)', tag: 'Helping homes look their best', cta: 'Get in touch', sv: ['Listing photos', 'Home staging', 'Showing prep'] },
+    { g: 'Tech, online and other', k: 'nonprofit', n: 'Nonprofit, club or community group', tag: 'Bringing people together', cta: 'Get involved', sv: ['Events', 'Volunteer', 'Donate'] },
+    { g: 'Tech, online and other', k: 'other', n: 'Other / something else', tag: 'Here to help', cta: 'Get in touch', sv: ['Service one', 'Service two', 'Service three'] }
   ];
-  function typeOf(o) { for (var i = 0; i < TYPES.length; i++) if (TYPES[i].k === o.type) return TYPES[i]; return TYPES[0]; }
+  function cleanType(s) { return String(s == null ? '' : s).replace(/[\u0000-\u001f\u007f<>]/g, ' ').replace(/\s+/g, ' ').replace(/^\s+/, '').slice(0, 60); }
+  function cap1(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+  function typeOf(o) {
+    var own = o.type === 'other' ? cleanType(o.typeOther).trim() : '';
+    if (own) return { k: 'other', g: TYPES[TYPES.length - 1].g, own: true, n: own, tag: cap1(own) + ' you can count on', cta: 'Get in touch', sv: [cap1(own).slice(0, 40), 'Custom requests', 'Questions and quotes'] };
+    for (var i = 0; i < TYPES.length; i++) if (TYPES[i].k === o.type) return TYPES[i]; return TYPES[0];
+  }
 
   function fresh(prev) {
     var o = { v: 1, ref: S.newRef(), kit: '', biz: '', type: 'service', city: '', tag: '', handle: '', p: 1, bg: '#0F1226', ac: '#7C6CFF', f: 1, t: 1, name: '', title: '', phone: '', email: '', print: '', ad: false, adExtra: false, aiChat: false, platform: 'TikTok', paid: {}, pending: '', created: Date.now() };
-    if (prev) ['biz', 'type', 'city', 'tag', 'handle', 'p', 'bg', 'ac', 'f', 't', 'name', 'title', 'phone', 'email', 'about', 'domain', 'domName'].forEach(function (k) { if (prev[k] != null) o[k] = prev[k]; });
+    if (prev) ['biz', 'type', 'city', 'tag', 'handle', 'p', 'bg', 'ac', 'f', 't', 'name', 'title', 'phone', 'email', 'about', 'domain', 'domName', 'typeOther'].forEach(function (k) { if (prev[k] != null) o[k] = prev[k]; });
     if (prev) { try { if (prev.services) o.services = JSON.parse(JSON.stringify(prev.services)); if (prev.layout) o.layout = JSON.parse(JSON.stringify(prev.layout)); if (prev.domBackups) o.domBackups = prev.domBackups.slice(0, 2); } catch (e) { /* ignore */ } }
     return o;
   }
@@ -41,7 +68,7 @@
   var qs = new URLSearchParams(location.search);
   if (S.KITS[qs.get('kit')]) o.kit = qs.get('kit');
   if (S.EXTRAS[qs.get('extra')] && S.EXTRAS[qs.get('extra')].group === 'print') o.print = qs.get('extra');
-  function persist() { S.save(o); }
+  function persist() { o.typeName = typeOf(o).n; S.save(o); }
 
   // ---------- derived ----------
   function sl() { return S.slug(o.biz, 30) || 'yourbiz'; }
@@ -220,7 +247,17 @@
 
   // ---------- step 2: fields ----------
   var typeSel = $('f-type');
-  TYPES.forEach(function (t) { var op = el('option', null, t.n); op.value = t.k; typeSel.appendChild(op); });
+  var tgrp = {};
+  TYPES.forEach(function (t) {
+    var og = tgrp[t.g]; if (!og) { og = tgrp[t.g] = document.createElement('optgroup'); og.label = t.g; typeSel.appendChild(og); }
+    var op = el('option', null, t.n); op.value = t.k; og.appendChild(op);
+  });
+  // "Other": the customer types their own business type (max 60 characters).
+  var toRow = el('label', 'full'); toRow.id = 'typeother-row'; toRow.hidden = o.type !== 'other'; toRow.style.display = toRow.hidden ? 'none' : '';
+  toRow.innerHTML = 'Your type of business <span class="req">(up to 60 characters)</span><input type="text" id="f-typeother" maxlength="60" autocomplete="off" placeholder="e.g. Mobile bike repair">';
+  typeSel.parentNode.parentNode.insertBefore(toRow, typeSel.parentNode.nextSibling);
+  var toIn = $('f-typeother'); toIn.value = o.typeOther || '';
+  toIn.addEventListener('input', function () { o.typeOther = cleanType(toIn.value); persist(); render(); });
   var FIELDS = { 'f-biz': ['biz', 40], 'f-type': ['type', 20], 'f-city': ['city', 30], 'f-tag': ['tag', 70], 'f-handle': ['handle', 31], 'f-name': ['name', 40], 'f-title': ['title', 40], 'f-phone': ['phone', 24], 'f-email': ['email', 60] };
   var handleTouched = !!o.handle;
   Object.keys(FIELDS).forEach(function (id) {
@@ -411,7 +448,7 @@
     var pays = S.payments(o), ex = S.extrasOf(o), tot = S.total(o);
     var rows = '<tr><th>LaunchKit ' + esc(K.name) + (K.was ? ' <span class="small">(founding price, regular ' + S.money(K.was) + ')</span>' : '') + '</th><td>' + S.money(K.price) + '</td></tr>';
     ex.forEach(function (k) { rows += '<tr><th>' + esc(S.itemName(o, k)) + (k === 'adExtra' ? ' (' + esc(o.platform) + ')' : '') + '</th><td>' + S.money(S.EXTRAS[k].price) + '</td></tr>'; });
-    $('sum').innerHTML = '<h3>Your order</h3><p class="small">For <b>' + esc(bizName()) + '</b> · ' + esc(o.p === 'x' ? 'Custom' : C.PALETTES[o.p - 1].n) + ' colors · ' + esc(font().n) + ' font</p>' +
+    $('sum').innerHTML = '<h3>Your order</h3><p class="small">For <b>' + esc(bizName()) + '</b> · <span id="sum-type">' + esc(typeOf(o).n) + '</span> · ' + esc(o.p === 'x' ? 'Custom' : C.PALETTES[o.p - 1].n) + ' colors · ' + esc(font().n) + ' font</p>' +
       '<table class="td sumt"><tbody>' + rows + '<tr class="tot"><th>Total</th><td>' + S.money(tot) + '</td></tr></tbody></table>' +
       domainSummary(K) +
       websiteSummary() +
@@ -472,6 +509,8 @@
     Object.keys(FIELDS).forEach(function (id) { var e = $(id), v = o[FIELDS[id][0]] || ''; if (e !== document.activeElement && e.value !== v) e.value = v; });
     var sv = (o.services || []).join('\n'); if ($('f-services') !== document.activeElement && $('f-services').value !== sv) $('f-services').value = sv;
     if ($('f-about') !== document.activeElement && $('f-about').value !== (o.about || '')) $('f-about').value = o.about || '';
+    var tor = $('typeother-row'); if (tor) { var wasHidden = tor.hidden; tor.hidden = o.type !== 'other'; tor.style.display = tor.hidden ? 'none' : ''; if (wasHidden && !tor.hidden && document.activeElement === $('f-type')) setTimeout(function () { $('f-typeother').focus(); }, 30); }
+    if ($('f-typeother') && $('f-typeother') !== document.activeElement && $('f-typeother').value !== (o.typeOther || '')) $('f-typeother').value = o.typeOther || '';
   }
   function render() {
     var ks = document.querySelectorAll('.kit');
