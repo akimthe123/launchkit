@@ -5,7 +5,7 @@
   if (!S || !C) return;
   var $ = function (id) { return document.getElementById(id); };
   function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
-  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&', '<': '<', '>': '>', '"': '"', "'": '&#39;' }[c]; }); }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '\u0026amp;', '<': '\u0026lt;', '>': '\u0026gt;', '"': '\u0026quot;', "'": '\u0026#39;' }[c]; }); }
   function clean(s, n) { return String(s == null ? '' : s).replace(/[\u0000-\u001f\u007f]/g, ' ').replace(/\s+/g, ' ').replace(/^\s+/, '').slice(0, n); }
 
   var TYPES = [
@@ -306,7 +306,7 @@
   // ---------- previews ----------
   var curPane = 'brand';
   function panes() {
-    var p = [['brand', 'Logo & email'], ['social', 'Social bios']];
+    var p = [['brand', 'Logo \u0026 email'], ['social', 'Social bios']];
     if (kit() && kit().posts) p.push(['posts', 'Posts']);
     if (hasCards()) p.push(['cards', 'Cards']);
     if (o.ad) p.push(['ad', 'Ad']);
