@@ -1,4 +1,4 @@
-/* LaunchKit site builder: live website preview with inline editing, drag-to-reorder sections, layout styles and a logo. */
+/* FirstShopSign site builder: live website preview with inline editing, drag-to-reorder sections, layout styles and a logo. */
 (function () {
   'use strict';
   var SECS = {
