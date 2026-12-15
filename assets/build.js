@@ -446,7 +446,7 @@
   function renderSummary() {
     var K = kit(); if (!K) return;
     var pays = S.payments(o), ex = S.extrasOf(o), tot = S.total(o);
-    var rows = '<tr><th>FirstShopSign ' + esc(K.name) + (K.was ? ' <span class="small">(founding price, regular ' + S.money(K.was) + ')</span>' : '') + '</th><td>' + S.money(K.price) + '</td></tr>';
+    var rows = '<tr><th>FirstShopSign · ' + esc(K.name) + (K.was ? ' <span class="small">(founding price, regular ' + S.money(K.was) + ')</span>' : '') + '</th><td>' + S.money(K.price) + '</td></tr>';
     ex.forEach(function (k) { rows += '<tr><th>' + esc(S.itemName(o, k)) + (k === 'adExtra' ? ' (' + esc(o.platform) + ')' : '') + '</th><td>' + S.money(S.EXTRAS[k].price) + '</td></tr>'; });
     $('sum').innerHTML = '<h3>Your order</h3><p class="small">For <b>' + esc(bizName()) + '</b> · <span id="sum-type">' + esc(typeOf(o).n) + '</span> · ' + esc(o.p === 'x' ? 'Custom' : C.PALETTES[o.p - 1].n) + ' colors · ' + esc(font().n) + ' font</p>' +
       '<table class="td sumt"><tbody>' + rows + '<tr class="tot"><th>Total</th><td>' + S.money(tot) + '</td></tr></tbody></table>' +
