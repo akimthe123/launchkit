@@ -1,4 +1,4 @@
-/* LaunchKit reviews: the review form opens a mailto to support. Nothing is posted automatically. */
+/* FirstShopSign reviews: the review form opens a mailto to support. Nothing is posted automatically. */
 (function () {
   'use strict';
   var form = document.getElementById('rv-form');
@@ -19,11 +19,11 @@
     var type = clean(document.getElementById('rv-type').value, 60) || 'Not given';
     var name = clean(document.getElementById('rv-name').value, 30) || 'Not given';
     var ref = clean(document.getElementById('rv-ref').value, 30) || 'Not given';
-    var body = ['Hi LaunchKit, here is my review.', '', 'Rating: ' + n + ' out of 5', 'Business type: ' + type, 'First name or initials: ' + name, '', 'Review:', review, '',
-      'I bought a LaunchKit plan: ' + (document.getElementById('rv-bought').checked ? 'Yes' : 'No'), 'Order reference: ' + ref,
+    var body = ['Hi FirstShopSign, here is my review.', '', 'Rating: ' + n + ' out of 5', 'Business type: ' + type, 'First name or initials: ' + name, '', 'Review:', review, '',
+      'I bought a FirstShopSign plan: ' + (document.getElementById('rv-bought').checked ? 'Yes' : 'No'), 'Order reference: ' + ref,
       'I got my kit free or discounted: ' + (document.getElementById('rv-free').checked ? 'Yes' : 'No')].join('\n');
     if (body.length > 1700) body = body.slice(0, 1700);
-    var href = 'mailto:' + TO + '?subject=' + encodeURIComponent('LaunchKit review') + '&body=' + encodeURIComponent(body);
+    var href = 'mailto:' + TO + '?subject=' + encodeURIComponent('FirstShopSign review') + '&body=' + encodeURIComponent(body);
     say('ok', 'Opening your email app. Your review is not sent until you press send there.');
     window.location.href = href;
   });
