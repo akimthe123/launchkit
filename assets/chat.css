@@ -1,4 +1,4 @@
-/* LaunchKit chat bubble. Loaded by assets/chat.js. */
+/* FirstShopSign chat bubble. Loaded by assets/chat.js. */
 .lkc-btn{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:60;width:54px;height:54px;border-radius:50%;border:0;padding:0;cursor:pointer;background:#2563EB;color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px -8px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.14) inset;transition:opacity .25s ease,transform .15s ease,background .15s ease;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .lkc-btn:hover{background:#1D4ED8}
 .lkc-btn:active{transform:scale(.94)}
